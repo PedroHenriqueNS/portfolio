@@ -93,8 +93,8 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## SEO e rotas geradas
 
 - **Purpose:** não regredir a busca em relação ao site anterior.
-- **Behavior:** cada página tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 54 páginas indexáveis; `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex`.
-- **Implementation:** `src/lib/seo.ts`, `src/layouts/Base.astro`, `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`, conferido por `scripts/check-dist.mjs`.
+- **Behavior:** cada página indexável tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 54 páginas indexáveis, com as mesmas alternativas e `x-default`, e com `lastmod` igual à data do último commit do texto da página (nunca a do build); `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex` e nenhum canonical nem `hreflang`: os endereços delas respondem 404. O GitHub tem um endereço só, `https://github.com/PedroHenriqueNS`, no link e no `sameAs` do JSON-LD.
+- **Implementation:** `src/lib/seo.ts`, `src/layouts/Base.astro`, `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`, `src/lib/lastmod.ts`, conferido por `scripts/check-dist.mjs`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)
 

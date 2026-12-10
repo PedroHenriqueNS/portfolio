@@ -79,7 +79,7 @@ Exemplos do histórico: `fix(motion): leva à âncora depois de montar os pins`,
 |---|---|---|---|
 | Mensagens | `yarn check:messages` | `scripts/check-messages.mjs` | as mesmas chaves, não vazias, nos três idiomas |
 | Tipos | `yarn check` | `astro check` | TypeScript e `.astro` |
-| Build | `yarn build` | `scripts/check-dist.mjs` | 57 páginas, `lang`, um canonical, `hreflang` recíproco e `x-default`, JSON-LD válido, texto do idioma, sitemap com 54 URLs, `llms.txt`, nenhuma mensagem em JS do navegador |
+| Build | `yarn build` | `scripts/check-dist.mjs` | 57 páginas, `lang`, um canonical, `hreflang` recíproco e `x-default` (a 404 com `noindex` e sem nenhum deles), JSON-LD válido, texto do idioma, sitemap com 54 URLs, cada uma com `x-default` e `lastmod`, `llms.txt` com "Atualizado em", nenhuma mensagem em JS do navegador |
 | Unidade | `yarn test` | `tests/unit/*.test.ts` (Vitest) | rotas, SEO, formatação, dados, ícones, checagem de mensagens |
 | Ponta a ponta | `yarn e2e` | `tests/e2e/*.spec.ts` (Playwright) | contra o `dist/` construído, em Chromium e Firefox, 1440×900 e 390×844 |
 | Hospedagem | `yarn check:apache` | `scripts/check-apache.sh` | status, redirects, 404 por idioma e cache num Apache 2.4 em Docker |

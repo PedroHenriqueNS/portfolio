@@ -17,6 +17,7 @@ const { seo, locale } = Astro.props
 const path = pagePath(Astro.url.pathname)
 const alts = alternates(path)
 const url = `${SITE}${path}`
+// A 404 (noindex) não leva canonical nem hreflang: /404, /en/404 e /es/404 respondem 404.
 const json = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')
 ---
 
@@ -52,9 +53,15 @@ const json = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c')
     <meta name="description" content={seo.description} />
     <meta name="author" content="Pedro Henrique do Nascimento Silva" />
     {seo.noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={url} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={HREFLANG[l]} href={`${SITE}${alts[l]}`} />)}
-    <link rel="alternate" hreflang="x-default" href={`${SITE}${alts['pt-br']}`} />
+    {
+      !seo.noindex && (
+        <>
+          <link rel="canonical" href={url} />
+          {LOCALES.map((l) => <link rel="alternate" hreflang={HREFLANG[l]} href={`${SITE}${alts[l]}`} />)}
+          <link rel="alternate" hreflang="x-default" href={`${SITE}${alts['pt-br']}`} />
+        </>
+      )
+    }
     <meta property="og:type" content={seo.type} />
     <meta property="og:site_name" content="Pedro Henrique" />
     <meta property="og:locale" content={OG_LOCALE[locale]} />

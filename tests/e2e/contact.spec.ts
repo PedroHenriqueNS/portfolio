@@ -8,7 +8,7 @@ const LINKS = [
   'https://api.whatsapp.com/send?phone=5511970168417',
   'mailto:pedrohe.contato@gmail.com',
   'https://www.linkedin.com/in/PedroHenriqueNS/',
-  'https://www.github.com/PedroHenriqueNS',
+  'https://github.com/PedroHenriqueNS',
 ]
 
 const toEnd = (page: Page) =>

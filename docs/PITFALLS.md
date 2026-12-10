@@ -81,3 +81,7 @@ Um projeto novo muda três números: `17` em `scripts/check-apache.sh` (+1 por p
 ### O build baixa o módulo de mensagens
 
 `project.inlang/settings.json` carrega o módulo de formato de mensagens do jsDelivr (versão fixada em 4.5.0): o build precisa de rede. Uma queda da CDN falha o build, o que é o lado seguro. [História](./PITFALLS-HISTORY.md#o-build-baixa-o-módulo-de-mensagens)
+
+### O build precisa do histórico do git
+
+O `lastmod` do sitemap e o "Atualizado em" do `llms.txt` são a data do último commit do texto de cada página (`src/lib/lastmod.ts`), nunca a do build. Num clone raso não há essa data: o `check-dist` falha. Todo checkout que builda usa `fetch-depth: 0`; um projeto ou idioma novo entra na data quando o seu `.md` tiver commit. [História](./PITFALLS-HISTORY.md#o-build-precisa-do-histórico-do-git)

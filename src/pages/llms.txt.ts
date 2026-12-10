@@ -7,6 +7,7 @@ import { CONTACTS } from '@/data/site'
 import { getProjects, isPublic, type Project } from '@/lib/projects'
 import { formatPeriod } from '@/lib/format'
 import { KNOWS_ABOUT, NAME, SITE } from '@/lib/seo'
+import { homeSources, lastCommitDate } from '@/lib/lastmod'
 
 const locale = 'pt-br'
 type Message = (inputs: object, options: { locale: typeof locale }) => string
@@ -14,7 +15,7 @@ const msg = (key: string) => (m as unknown as Record<string, Message>)[key]({}, 
 
 /** Resumo em Markdown para assistentes de IA (https://llmstxt.org), em português, com links para EN e ES. */
 export const GET: APIRoute = async () => {
-  const buildDate = new Date().toISOString().slice(0, 10)
+  const updated = lastCommitDate(...homeSources(locale), 'src/pages/llms.txt.ts')
   const projects = await getProjects(locale)
   const project = (p: Project) => {
     const links = [isPublic(p.projectUrl) && `site: ${p.projectUrl}`, isPublic(p.repoUrl) && `código: ${p.repoUrl}`]
@@ -35,7 +36,7 @@ export const GET: APIRoute = async () => {
 
 > ${m.hero_role({}, { locale })} em Carapicuíba, SP (Grande São Paulo), com mais de 5 anos de experiência em TypeScript: React, Next.js, React Native, Node.js e NestJS, na AWS. Fundador do Linkeza. Português nativo, inglês avançado.
 
-Atualizado em ${buildDate}. Fonte: ${SITE}/
+${updated ? `Atualizado em ${updated}. ` : ''}Fonte: ${SITE}/
 
 ## Outros idiomas
 

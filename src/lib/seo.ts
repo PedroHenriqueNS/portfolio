@@ -67,7 +67,7 @@ const person = (locale: Locale) => ({
     recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Universidade Anhembi Morumbi' },
   },
   worksFor: { '@type': 'Organization', name: 'Linkeza', url: 'https://linkeza.com' },
-  sameAs: ['https://github.com/PedroHenriqueNS', CONTACTS.linkedin.href],
+  sameAs: [CONTACTS.github.href, CONTACTS.linkedin.href],
 })
 
 const creativeWork = (locale: Locale, p: SeoProject) => ({

@@ -183,3 +183,13 @@ A história completa por trás de cada regra de [PITFALLS.md](./PITFALLS.md). Le
 **Causa:** `project.inlang/settings.json` aponta `modules` para `https://cdn.jsdelivr.net/npm/@inlang/plugin-message-format@4.5.0/dist/index.js`.
 
 **Correção:** a versão está fixada. Apontar o módulo para a cópia em `node_modules` tiraria a dependência; ficou para depois ([ROADMAP.md](./ROADMAP.md)). Commit `a0ba5dc`.
+
+## O build precisa do histórico do git
+
+**Data:** 2026-12-10.
+
+**Sintoma:** as 54 URLs do sitemap e o `llms.txt` diziam ter mudado a cada deploy: o `lastmod` era `new Date()` do build.
+
+**Causa:** a data do build não diz quando o texto mudou. A do git diz, mas o `actions/checkout` traz só o último commit por padrão, e aí todo arquivo tem a data desse commit.
+
+**Correção:** `src/lib/lastmod.ts` lê `git log -1 --format=%cs` dos arquivos de texto de cada página e devolve `undefined` num clone raso; o `check-dist` exige `lastmod` nas 54 URLs, e os três workflows fazem checkout com `fetch-depth: 0`.

@@ -19,6 +19,8 @@ describe('routes', () => {
   })
   it('maps alternates', () => {
     expect(alternates('/')).toEqual({ 'pt-br': '/', en: '/en', es: '/es' })
+    // A 404 não tem endereço: o seletor de idioma leva à home.
+    expect(alternates('/en/404')).toEqual({ 'pt-br': '/', en: '/en', es: '/es' })
     expect(alternates('/es/proyectos/linkeza')).toEqual({ 'pt-br': '/projetos/linkeza', en: '/en/projects/linkeza', es: '/es/proyectos/linkeza' })
   })
 })

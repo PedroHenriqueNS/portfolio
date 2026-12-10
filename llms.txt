@@ -2,6 +2,8 @@
 
 > Engenheiro de software full stack em Carapicuíba, SP (Grande São Paulo), com mais de 5 anos de experiência em TypeScript: React, Next.js, React Native, Node.js e NestJS, na AWS. Fundador do Linkeza. Português nativo, inglês avançado.
 
+Aberto a vagas CLT ou PJ e a projetos freelance.
+
 Atualizado em 2026-12-10. Fonte: https://pedrohenriquens.com.br/
 
 ## Outros idiomas
@@ -35,11 +37,17 @@ O mesmo conteúdo, adaptado, em inglês e em espanhol; cada projeto tem o mesmo 
 
 ## Competências
 
-TypeScript, JavaScript, Python, React, Next.js, React Native, Expo, Vite, Tailwind CSS, Node.js, NestJS, Express, REST APIs, Domain-Driven Design, SOLID, RabbitMQ, Amazon SQS, Event-driven architecture, PostgreSQL, MongoDB, DynamoDB, MySQL, AWS, Kubernetes, ArgoCD, Grafana, Docker, CI/CD.
+- Destaques: Next.js, React Native, NestJS
+- Frontend: React.js, Vite, Expo, TypeScript, JavaScript, Tailwind CSS, CSS, HTML, React Query, Zustand, GSAP
+- Backend: Node.js, Express, RabbitMQ, Python, AWS, Kubernetes, ArgoCD, Grafana, Docker, Git / GitHub, PostgreSQL, MySQL, MongoDB, DynamoDB, C#, .NET, Java
+
+## Como trabalho
+
+Claude Code com subagentes, em Spec-Driven Development.
 
 ## Projetos em destaque
 
-- [Linkeza](https://pedrohenriquens.com.br/projetos/linkeza): Encurtador de links brasileiro com QR Code dinâmico e WhatsApp com rodízio de atendentes. Meu SaaS, feito com Astro, NestJS e Redis. Stack: TypeScript, Astro, NestJS, TypeORM, Redis, Clerk, Cloudflare. (site: https://linkeza.com · código: https://github.com/linkeza)
+- [Linkeza](https://pedrohenriquens.com.br/projetos/linkeza): Encurtador de links brasileiro com QR Code dinâmico e WhatsApp com rodízio de atendentes. Meu SaaS, feito com Astro, NestJS e Redis. Stack: TypeScript, Astro, NestJS, TypeORM, Redis, Clerk, Cloudflare. (site: https://linkeza.com)
 - [Jé Modesto 22555](https://pedrohenriquens.com.br/projetos/je-modesto): Site de campanha de Jé Modesto (2026): gerador de selo com a foto processada só no navegador via Canvas API, com suporte a HEIC. React 19 e Vitest. Stack: React.js, TypeScript, Vite, Tailwind CSS, TanStack Router, Vitest.
 - [Clau Camargo 55655](https://pedrohenriquens.com.br/projetos/clau-camargo): Plataforma de campanha de Clau Camargo (2026): moldura de foto no navegador, molduras de apoiadores, vídeos por cidade para QR Codes e colinha em canvas. Stack: React.js, TypeScript, Vite, Tailwind CSS, TanStack Router, Vitest.
 - [WSA Mármores e Granitos](https://pedrohenriquens.com.br/projetos/wsa-marmores): Site institucional da WSA Mármores e Granitos: galeria de obras, catálogo de pedras e contato com mapa. React, Vite, Tailwind CSS e animações em GSAP. Stack: React.js, TypeScript, Vite, Tailwind CSS, GSAP, ShadCN/ui.

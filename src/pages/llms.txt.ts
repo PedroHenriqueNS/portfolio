@@ -6,7 +6,8 @@ import { TECH } from '@/data/tech'
 import { CONTACTS } from '@/data/site'
 import { getProjects, isPublic, type Project } from '@/lib/projects'
 import { formatPeriod } from '@/lib/format'
-import { KNOWS_ABOUT, NAME, SITE } from '@/lib/seo'
+import { NAME, SITE } from '@/lib/seo'
+import { SKILL_GROUPS, SKILLS } from '@/data/skills'
 import { homeSources, lastVisibleChange } from '@/lib/lastmod'
 
 const locale = 'pt-br'
@@ -32,9 +33,14 @@ export const GET: APIRoute = async () => {
     })
   })
 
+  // A mesma lista da seção Skills da home, na mesma ordem e com os mesmos grupos.
+  const skills = SKILL_GROUPS.map((g) => `- ${msg(`skills_${g}`)}: ${SKILLS.filter((s) => s.group === g).map((s) => s.title).join(', ')}`)
+
   const text = `# ${NAME}
 
 > ${m.hero_role({}, { locale })} em Carapicuíba, SP (Grande São Paulo), com mais de 5 anos de experiência em TypeScript: React, Next.js, React Native, Node.js e NestJS, na AWS. Fundador do Linkeza. Português nativo, inglês avançado.
+
+${m.contact_open({}, { locale })}
 
 ${updated ? `Atualizado em ${updated}. ` : ''}Fonte: ${SITE}/
 
@@ -65,7 +71,11 @@ ${experience.join('\n')}
 
 ## Competências
 
-${KNOWS_ABOUT.join(', ')}.
+${skills.join('\n')}
+
+## ${m.skills_how_label({}, { locale })}
+
+${m.skills_how({}, { locale })}.
 
 ## Projetos em destaque
 

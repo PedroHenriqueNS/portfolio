@@ -38,6 +38,27 @@ test('quatro links de contato, na ordem, com 44 px ou mais (56 px e largura toda
   }
 })
 
+// O que o Pedro procura (resposta dele em 2026-12-10), entre o título e os botões, nos três idiomas.
+for (const [path, text] of [
+  ['/', 'Aberto a vagas CLT ou PJ e a projetos freelance.'],
+  ['/en', 'Open to full-time or contract roles and freelance projects.'],
+  ['/es', 'Abierto a empleos fijos o por contrato y a proyectos freelance.'],
+]) {
+  test(`${path}: a frase do que procura fica entre o título e os botões, sem cortar`, async ({ page }) => {
+    await page.goto(path)
+    await toEnd(page)
+    const open = section(page).locator('.ct-open')
+    await expect(open).toHaveText(text)
+    await expect(open).toBeVisible()
+    const [title, sentence, links] = await Promise.all(
+      ['.ct-title', '.ct-open', '.ct-links'].map((s) => section(page).locator(s).boundingBox()),
+    )
+    expect(sentence!.y).toBeGreaterThan(title!.y + title!.height - 1)
+    expect(links!.y).toBeGreaterThan(sentence!.y + sentence!.height - 1)
+    expect(await open.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
+  })
+}
+
 test('o rodapé tem os dois currículos e a linha do ano', async ({ page }) => {
   await page.goto('/')
   const footer = section(page).locator('footer')

@@ -18,6 +18,24 @@ const localeOf = (path) => (['en', 'es'].includes(path.split('/')[1]) ? path.spl
 const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1]
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'")
 
+/**
+ * O llms.txt diz o mesmo que a home em português: as competências da seção Skills, na mesma ordem, o
+ * "Como trabalho" e o que o Pedro procura.
+ */
+export function checkLlms(llms, home, messages) {
+  const errors = []
+  const page = [...home.matchAll(/class="sk-text"[^>]*>([^<]*)</g)].map((m) => decode(m[1]))
+  const section = llms.split('\n## Competências\n')[1]?.split('\n## ')[0] ?? ''
+  const listed = [...section.matchAll(/^- [^:]+: (.+)$/gm)].flatMap((m) => m[1].split(', '))
+  if (!page.length) errors.push('index.html: nenhuma competência (.sk-text)')
+  if (listed.join('|') !== page.join('|')) errors.push(`llms.txt: as competências diferem da home (${listed.length} no llms.txt, ${page.length} na home)`)
+  for (const key of ['skills_how', 'contact_open']) {
+    if (!decode(home).includes(messages[key])) errors.push(`index.html: falta "${messages[key]}"`)
+    if (!llms.includes(messages[key])) errors.push(`llms.txt: falta "${messages[key]}"`)
+  }
+  return errors
+}
+
 /** Confere o dist/ construído; devolve a lista de problemas e o número de páginas. */
 export function checkDist(dist, messages) {
   const errors = []
@@ -59,6 +77,7 @@ export function checkDist(dist, messages) {
     }
 
     const skip = messages[locale].header_skip
+    if (['/', '/en', '/es'].includes(path) && !decode(html).includes(messages[locale].contact_open)) errors.push(`${file}: falta "${messages[locale].contact_open}"`)
     if (!decode(html).includes(skip)) errors.push(`${file}: não contém "${skip}" (texto de ${locale})`)
   }
 
@@ -85,6 +104,7 @@ export function checkDist(dist, messages) {
   const llms = existsSync(join(dist, 'llms.txt')) ? readFileSync(join(dist, 'llms.txt'), 'utf8') : null
   if (llms === null) errors.push('falta llms.txt')
   else if (!/^Atualizado em \d{4}-\d{2}-\d{2}\. /m.test(llms)) errors.push('llms.txt: falta "Atualizado em AAAA-MM-DD"')
+  if (llms !== null) errors.push(...checkLlms(llms, readFileSync(join(dist, 'index.html'), 'utf8'), messages['pt-br']))
   // A chave do IndexNow, lida pelos buscadores em https://<host>/<chave>.txt (scripts/indexnow.mjs).
   const keyFile = join(dist, `${KEY}.txt`)
   if (!existsSync(keyFile) || readFileSync(keyFile, 'utf8').trim() !== KEY) errors.push(`falta ${KEY}.txt com a chave do IndexNow`)

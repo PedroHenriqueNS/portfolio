@@ -44,8 +44,8 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 
 ## Competências
 
-- **Purpose:** mostrar 31 tecnologias em 3 grupos, com nível de 1 a 5.
-- **Behavior:** no desktop, três faixas de nomes gigantes alternando cheio e vazado, em laço, aceleradas pelo scroll e paradas fora da tela; hover ou foco num nome mostra tooltip com ícone, categoria e nível. No celular, uma faixa com os destaques e uma grade de ícones para frontend e backend. Os 31 itens existem no HTML como lista.
+- **Purpose:** mostrar 31 tecnologias em 3 grupos, com nível de 1 a 5, e como o Pedro trabalha.
+- **Behavior:** no desktop, três faixas de nomes gigantes alternando cheio e vazado, em laço, aceleradas pelo scroll e paradas fora da tela; hover ou foco num nome mostra tooltip com ícone, categoria e nível. No celular, uma faixa com os destaques e uma grade de ícones para frontend e backend. Os 31 itens existem no HTML como lista. Abaixo, a dica "Como trabalho". O `/llms.txt` lista os mesmos 31 nomes, nos mesmos grupos e na mesma ordem, e o "Como trabalho".
 - **Implementation:** `src/components/sections/Skills.astro`, cena `src/motion/skills.ts`, fatos em `src/data/skills.ts` e `src/data/tech.ts`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)
@@ -53,7 +53,7 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## Contato e rodapé
 
 - **Purpose:** fechar a página com um convite e os canais de contato.
-- **Behavior:** fecho escuro com horizonte de luz e emenda em gradiente; frase gigante e quatro botões (WhatsApp, E-mail, LinkedIn, GitHub), com efeito magnético no cursor no desktop e linhas de largura total no celular. Rodapé com os dois currículos e, na linha do copyright, um link discreto para o `/llms.txt` ("Resumo do site para IAs"; no celular, numa linha própria).
+- **Behavior:** fecho escuro com horizonte de luz e emenda em gradiente; frase gigante, logo abaixo dela a frase do que o Pedro procura (vaga CLT ou PJ e projetos freelance, também no `/llms.txt`) e quatro botões (WhatsApp, E-mail, LinkedIn, GitHub), com efeito magnético no cursor no desktop e linhas de largura total no celular. Rodapé com os dois currículos e, na linha do copyright, um link discreto para o `/llms.txt` ("Resumo do site para IAs"; no celular, numa linha própria).
 - **Implementation:** `src/components/sections/Contact.astro`, cena `src/motion/contact.ts`, canais em `src/data/site.ts`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)

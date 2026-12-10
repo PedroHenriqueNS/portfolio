@@ -2,7 +2,7 @@
 
 > Engenheiro de software full stack em Carapicuíba, SP (Grande São Paulo), com mais de 5 anos de experiência em TypeScript: React, Next.js, React Native, Node.js e NestJS, na AWS. Fundador do Linkeza. Português nativo, inglês avançado.
 
-Atualizado em 2026-11-28. Fonte: https://pedrohenriquens.com.br/
+Atualizado em 2026-12-10. Fonte: https://pedrohenriquens.com.br/
 
 ## Outros idiomas
 
@@ -15,7 +15,7 @@ O mesmo conteúdo, adaptado, em inglês e em espanhol; cada projeto tem o mesmo 
 
 - E-mail: pedrohe.contato@gmail.com
 - WhatsApp: +55 11 97016-8417
-- GitHub: https://www.github.com/PedroHenriqueNS
+- GitHub: https://github.com/PedroHenriqueNS
 - LinkedIn: https://www.linkedin.com/in/PedroHenriqueNS/
 - Currículo em português (PDF): https://pedrohenriquens.com.br/curriculo_PedroHenrique.pdf
 - Resume in English (PDF): https://pedrohenriquens.com.br/resume_PedroHenrique_EN.pdf

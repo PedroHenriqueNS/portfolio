@@ -44,8 +44,8 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 
 ## Competências
 
-- **Purpose:** mostrar 31 tecnologias em 3 grupos, com nível de 1 a 5.
-- **Behavior:** no desktop, três faixas de nomes gigantes alternando cheio e vazado, em laço, aceleradas pelo scroll e paradas fora da tela; hover ou foco num nome mostra tooltip com ícone, categoria e nível. No celular, uma faixa com os destaques e uma grade de ícones para frontend e backend. Os 31 itens existem no HTML como lista.
+- **Purpose:** mostrar 31 tecnologias em 3 grupos, com nível de 1 a 5, e como o Pedro trabalha.
+- **Behavior:** no desktop, três faixas de nomes gigantes alternando cheio e vazado, em laço, aceleradas pelo scroll e paradas fora da tela; hover ou foco num nome mostra tooltip com ícone, categoria e nível. No celular, uma faixa com os destaques e uma grade de ícones para frontend e backend. Os 31 itens existem no HTML como lista. Abaixo, a dica "Como trabalho". O `/llms.txt` lista os mesmos 31 nomes, nos mesmos grupos e na mesma ordem, e o "Como trabalho".
 - **Implementation:** `src/components/sections/Skills.astro`, cena `src/motion/skills.ts`, fatos em `src/data/skills.ts` e `src/data/tech.ts`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)
@@ -53,7 +53,7 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## Contato e rodapé
 
 - **Purpose:** fechar a página com um convite e os canais de contato.
-- **Behavior:** fecho escuro com horizonte de luz e emenda em gradiente; frase gigante e quatro botões (WhatsApp, E-mail, LinkedIn, GitHub), com efeito magnético no cursor no desktop e linhas de largura total no celular. Rodapé com os dois currículos e, na linha do copyright, um link discreto para o `/llms.txt` ("Resumo do site para IAs"; no celular, numa linha própria).
+- **Behavior:** fecho escuro com horizonte de luz e emenda em gradiente; frase gigante, logo abaixo dela a frase do que o Pedro procura (vaga CLT ou PJ e projetos freelance, também no `/llms.txt`) e quatro botões (WhatsApp, E-mail, LinkedIn, GitHub), com efeito magnético no cursor no desktop e linhas de largura total no celular. Rodapé com os dois currículos e, na linha do copyright, um link discreto para o `/llms.txt` ("Resumo do site para IAs"; no celular, numa linha própria).
 - **Implementation:** `src/components/sections/Contact.astro`, cena `src/motion/contact.ts`, canais em `src/data/site.ts`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)
@@ -93,7 +93,7 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## SEO e rotas geradas
 
 - **Purpose:** não regredir a busca em relação ao site anterior.
-- **Behavior:** cada página indexável tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 54 páginas indexáveis, com as mesmas alternativas e `x-default`, e com `lastmod` igual à data do último commit do texto da página (nunca a do build); `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex` e nenhum canonical nem `hreflang`: os endereços delas respondem 404. O GitHub tem um endereço só, `https://github.com/PedroHenriqueNS`, no link e no `sameAs` do JSON-LD. O título de cada projeto diz o que ele é (`seoTitle` no `.md`, até 60 caracteres). O rodapé da home tem um link discreto para o `/llms.txt` ("Resumo do site para IAs"). Na 404, o seletor de idioma leva à home de cada idioma. A cada deploy real, o IndexNow (`api.indexnow.org`, que repassa ao Bing e aos outros participantes) recebe as URLs novas, de `lastmod` mudado ou removidas em relação ao sitemap que estava no ar; a chave fica em `/<chave>.txt`.
+- **Behavior:** cada página indexável tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 54 páginas indexáveis, com as mesmas alternativas e `x-default`, e com `lastmod` igual à data do último commit que mudou o texto visível da página (nunca a do build, nem a de uma mudança só no `seoTitle` ou nas mensagens `seo_*`; o `dateModified` do JSON-LD é a mesma data); `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex` e nenhum canonical nem `hreflang`: os endereços delas respondem 404. O GitHub tem um endereço só, `https://github.com/PedroHenriqueNS`, no link e no `sameAs` do JSON-LD. O título de cada projeto diz o que ele é (`seoTitle` no `.md`, até 60 caracteres). O rodapé da home tem um link discreto para o `/llms.txt` ("Resumo do site para IAs"). Na 404, o seletor de idioma leva à home de cada idioma. A cada deploy real, o IndexNow (`api.indexnow.org`, que repassa ao Bing e aos outros participantes) recebe as URLs novas, de `lastmod` mudado ou removidas em relação ao sitemap que estava no ar; a chave fica em `/<chave>.txt`.
 - **Implementation:** `src/lib/seo.ts`, `src/layouts/Base.astro`, `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`, `src/lib/lastmod.ts`, `scripts/indexnow.mjs`, conferido por `scripts/check-dist.mjs`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)

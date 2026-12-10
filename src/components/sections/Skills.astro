@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets'
 import * as m from '@/paraglide/messages.js'
 import type { Locale } from '@/i18n/locales'
-import { SKILLS } from '@/data/skills'
+import { SKILL_GROUPS, SKILLS } from '@/data/skills'
 import { TECH } from '@/data/tech'
 import Tip from '@/components/Tip.astro'
 import Icon from '@/components/Icon.astro'
@@ -17,14 +17,13 @@ type Message = (inputs: Record<string, unknown>, options: { locale: Locale }) =>
 /** Mensagem cuja chave é montada a partir dos dados (skills_<grupo>, cat_<categoria>). */
 const msg = (key: string) => (m as unknown as Record<string, Message>)[key]({}, { locale })
 
-const GROUPS = ['featured', 'frontend', 'backend'] as const
 const DOTS = [1, 2, 3, 4, 5]
 ---
 
 <section data-section="skills" id="skills" class="skills" aria-labelledby="skills-title">
   <h2 id="skills-title" class="sr-only">{m.skills_title({}, { locale })}</h2>
   {
-    GROUPS.map((g) => (
+    SKILL_GROUPS.map((g) => (
       <div class="sk-group" data-group={g}>
         <h3 class="sk-label"><Icon name={GROUP_ICON[g]} space="after" />{msg(`skills_${g}`)}</h3>
         <div class="sk-band">

@@ -33,6 +33,7 @@ const LINKS = [
     <h2 id="contact-title" class="ct-title" data-fit>
       {lines.map((l) => <span class="ct-line">{l}</span>)}
     </h2>
+    <p class="ct-open"><Icon name="briefcase-business" space="after" />{m.contact_open({}, { locale })}</p>
     <ul class="ct-links">
       {
         LINKS.map((c, i) => (
@@ -187,6 +188,14 @@ const LINKS = [
     white-space: nowrap;
   }
   .ct-line + .ct-line::before { content: " "; }
+  /* O que o Pedro procura: logo abaixo do título, mais perto dele do que dos botões. */
+  .ct-open {
+    margin: calc(-0.5 * clamp(2rem, 6svh, 3.5rem)) 0 0;
+    max-width: 40rem;
+    font: 500 clamp(1rem, 0.9rem + 0.5vw, 1.25rem) / 1.4 var(--font-sans);
+    text-align: center;
+    text-wrap: balance;
+  }
 
   .ct-links {
     display: flex;

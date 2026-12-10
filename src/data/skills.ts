@@ -10,6 +10,9 @@ export interface Skill {
   category: string
 }
 
+/** Os grupos na ordem da página (e do llms.txt). */
+export const SKILL_GROUPS = ['featured', 'frontend', 'backend'] as const satisfies readonly Skill['group'][]
+
 export const SKILLS: Skill[] = [
   { id: 'nextjs', title: 'Next.js', icon: 'nextjs', group: 'featured', level: 5, category: 'framework' },
   { id: 'react-native', title: 'React Native', icon: 'react-native', group: 'featured', level: 4, category: 'framework' },

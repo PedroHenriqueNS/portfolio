@@ -4,7 +4,9 @@
 
 O portfólio anterior (React + Vite, hoje em `old/`) passava as informações certas, mas com texto demais e pouco movimento, e só em português. Para quem avalia um desenvolvedor de front-end, o próprio site é a primeira amostra de trabalho.
 
-> TODO: Confirmar o porquê: o site serve de prova do nível do Pedro para recrutadores, tech leads e clientes, e o próprio site é a demonstração de front-end e motion?
+O site existe para o Pedro conseguir trabalho: vaga CLT, vaga PJ ou projetos como freelancer (resposta do Pedro em 2026-12-10). A home e o `/llms.txt` dizem isso numa frase.
+
+> TODO: Confirmar se o próprio site também serve de demonstração de front-end e motion.
 
 ## Público
 
@@ -18,6 +20,7 @@ O portfólio anterior (React + Vite, hoje em `old/`) passava as informações ce
 - Versão própria para o celular: uma seção pode ter desenho e motion diferentes abaixo de 768 px.
 - Todo projeto tem página de detalhes; os 5 destaques ficam num palco e os outros 12 numa lista.
 - Três idiomas: português do Brasil, inglês americano e espanhol neutro latino-americano.
+- Dizer o que o Pedro procura (vaga CLT, vaga PJ, projetos freelance) na home e no `/llms.txt`, nos três idiomas da home.
 - Não regredir SEO: as mesmas URLs em português, metadados, dados estruturados, `sitemap.xml` e `llms.txt`.
 
 ## Não objetivos

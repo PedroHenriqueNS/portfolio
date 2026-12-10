@@ -48,11 +48,11 @@ portfolio/
 | Layout base | `lang`, canonical, `hreflang` recíproco e `x-default` (nenhum dos três na 404), Open Graph, JSON-LD, tema antes da primeira pintura, `ClientRouter`, import do motion | `src/layouts/Base.astro` |
 | Caminhos | `homePath`, `projectPath`, `notFoundPath`, `pagePath`, `alternates` (mesma página nos três idiomas; da 404, as homes) | `src/i18n/routes.ts` |
 | Fatos | 17 projetos, 4 experiências, 31 competências, mapa de tecnologias e de ícones | `src/data/` |
-| Texto por idioma | mensagens de interface (109 chaves por idioma) e um `.md` por projeto e idioma (cabeçalho com `summary` e `seoTitle`, a descrição no corpo) | `messages/`, `src/content/projects/` |
+| Texto por idioma | mensagens de interface (110 chaves por idioma) e um `.md` por projeto e idioma (cabeçalho com `summary` e `seoTitle`, a descrição no corpo) | `messages/`, `src/content/projects/` |
 | Projetos | junta fatos e texto; falha o build se faltar o arquivo ou a descrição num idioma | `src/lib/projects.ts`, `src/content.config.ts` |
 | SEO | títulos (o de projeto é o `seoTitle` do `.md`), descrições, JSON-LD (`Person`, `WebSite` com o nome fixo "Pedro Henrique", `ProfilePage` e `CreativeWork` com `dateModified` do git, `ItemList`, `BreadcrumbList` Início › Projeto; EN e ES com `translationOfWork` da página em português; `worksFor` com o mesmo `@id` de organização do site do Linkeza) | `src/lib/seo.ts` |
-| Rotas geradas | `sitemap.xml` (com `x-default` e `lastmod`) e `llms.txt` (em português, com ponteiros para EN e ES) | `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts` |
-| Datas do texto | `lastmod` do sitemap e "Atualizado em" do `llms.txt`: a data do último commit do texto de cada página (projeto: o seu `.md`; home: `messages/<idioma>.json`, `src/data/` e os `.md` do idioma) | `src/lib/lastmod.ts` |
+| Rotas geradas | `sitemap.xml` (com `x-default` e `lastmod`) e `llms.txt` (em português, com ponteiros para EN e ES; o que o Pedro procura, as competências e o "Como trabalho" saem das mesmas fontes da home: `contact_open`, `SKILLS` e `SKILL_GROUPS`, `skills_how`; o `check-dist` compara o `llms.txt` com a home construída) | `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts` |
+| Datas do texto | `lastmod` do sitemap, `dateModified` do JSON-LD e "Atualizado em" do `llms.txt`: a data do último commit que mudou o texto visível de cada página (projeto: o seu `.md` e a sua linha em `src/data/projects.ts`; home: `messages/<idioma>.json`, `src/data/` e os `.md` do idioma). Não contam o `seoTitle` do `.md` nem as mensagens `seo_*`, que são metadados | `src/lib/lastmod.ts` |
 | Motion | um `gsap.matchMedia()`, as cenas em ordem do DOM, revert completo | `src/motion/index.ts`, `src/motion/scene.ts` |
 | Hospedagem | HTTPS, apex, URL limpa, legado, 404 por idioma, cache | `public/.htaccess` |
 | Checagens | mensagens, `dist/` e regras de hospedagem | `scripts/` |
@@ -114,6 +114,7 @@ flowchart TD
 - **Tipografia em trânsito como base, com um palco só para os 5 destaques.** A tipografia gigante é o motion e a foto é o único objeto; o palco concentra a ousadia num momento com imagem real. Uma alternativa com metáfora de fila de mensagens foi descartada por ser técnica demais para quem não é dev.
 - **Saída estática com `build.format: 'file'`.** As URLs canônicas antigas (`/` e `/projetos/<slug>`, sem barra final) não mudam e respondem 200 direto. O custo é a pasta e o `.html` lado a lado, que exige `DirectorySlash Off`.
 - **Português na raiz, `/en` e `/es` com segmentos próprios** (`projects`, `proyectos`). O `urlPatterns` do Paraglide e `src/i18n/routes.ts` descrevem o mesmo mapa; o `x-default` aponta para o português.
+- **A data de uma página só anda quando o texto visível dela muda.** Mudar só o título, a descrição ou o JSON-LD não é atualizar a página; uma data nova sem texto novo é a atualização cosmética que o Google desaconselha. Por isso `lastmod.ts` compara o texto visível de cada versão em vez de pegar o último commit do arquivo.
 - **Fatos num lugar só, texto por idioma.** `src/data/` não muda com o idioma; mensagens e `.md` sim. Assim inglês e espanhol não podem divergir nos fatos.
 - **Mensagens resolvidas no servidor.** Nenhum JavaScript do navegador carrega o Paraglide; o build confere.
 - **Sem cair para o português em silêncio.** Chave ou texto faltando num idioma falha o build (`check-messages.mjs`, `content.config.ts`, `getProjects`), em vez de depender de como o Paraglide trata a falta.

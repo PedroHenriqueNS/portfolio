@@ -40,7 +40,7 @@ export interface ProjectFacts {
 
 /** Ordem de old/src/constants/projects.tsx: Linkeza e depois do mais recente ao mais antigo. */
 export const PROJECTS: ProjectFacts[] = [
-  { slug: 'linkeza', title: 'Linkeza', kind: 'saas', date: '2026-10', stack: ['typescript', 'astro', 'nestjs', 'typeorm', 'redis', 'clerk', 'cloudflare'], projectUrl: 'https://linkeza.com', repoUrl: 'https://github.com/linkeza', image: LinkezaImage, ogImage: 'https://linkeza.com/compartilhamento-landing-1200x630.jpg', featured: true, color: '#2B2BD9' },
+  { slug: 'linkeza', title: 'Linkeza', kind: 'saas', date: '2026-10', stack: ['typescript', 'astro', 'nestjs', 'typeorm', 'redis', 'clerk', 'cloudflare'], projectUrl: 'https://linkeza.com', image: LinkezaImage, ogImage: 'https://linkeza.com/compartilhamento-landing-1200x630.jpg', featured: true, color: '#2B2BD9' },
   { slug: 'je-modesto', title: 'Jé Modesto 22555', short: 'Jé Modesto', kind: 'campaign', date: '2026-08', stack: ['react', 'typescript', 'vitejs', 'tailwind', 'tanstack', 'vitest'], image: JeModestoImage, ogImage: '/og/je-modesto.jpg', featured: true, color: '#0B6B3A' },
   { slug: 'clau-camargo', title: 'Clau Camargo 55655', short: 'Clau Camargo', kind: 'campaign', date: '2026-06', stack: ['react', 'typescript', 'vitejs', 'tailwind', 'tanstack', 'vitest'], image: ClauCamargoImage, ogImage: '/og/clau-camargo.jpg', featured: true, color: '#A8500A' },
   { slug: 'wsa-marmores', title: 'WSA Mármores e Granitos', short: 'WSA Mármores', kind: 'institutional', date: '2026-01', stack: ['react', 'typescript', 'vitejs', 'tailwind', 'gsap', 'shadcn'], image: WsaMarmoresImage, ogImage: '/og/wsa-marmores.jpg', featured: true, color: '#3B3A38' },

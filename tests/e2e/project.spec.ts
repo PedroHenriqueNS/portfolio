@@ -8,7 +8,8 @@ const CASES = [
     stack: ['TypeScript', 'Astro', 'NestJS', 'TypeORM', 'Redis', 'Clerk', 'Cloudflare'],
     next: '/projetos/je-modesto',
     site: true,
-    code: true,
+    // O código do Linkeza é privado: a organização no GitHub não tem nenhum repositório público.
+    code: false,
   },
   {
     path: '/en/projects/linkeza',
@@ -17,7 +18,8 @@ const CASES = [
     stack: ['TypeScript', 'Astro', 'NestJS', 'TypeORM', 'Redis', 'Clerk', 'Cloudflare'],
     next: '/en/projects/je-modesto',
     site: true,
-    code: true,
+    // O código do Linkeza é privado: a organização no GitHub não tem nenhum repositório público.
+    code: false,
   },
   {
     path: '/es/proyectos/clau-camargo',
@@ -37,6 +39,15 @@ const CASES = [
     next: '/projetos/snowhunter',
     site: false,
     code: false,
+  },
+  {
+    path: '/projetos/youtube-music-clone',
+    title: 'Youtube Music Clone',
+    date: null,
+    stack: ['React Native', 'Expo'],
+    next: '/projetos/sodieasy',
+    site: false,
+    code: true,
   },
 ]
 
@@ -76,7 +87,8 @@ test.describe('no celular', () => {
     const bar = page.locator('.pp-bar')
     await expect(bar).toBeVisible()
     expect(await bar.evaluate((el) => getComputedStyle(el).position)).toBe('fixed')
-    await expect(bar.locator('a')).toHaveCount(2)
+    // Só o site: o código do Linkeza é privado.
+    await expect(bar.locator('a')).toHaveCount(1)
     await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight))
     const gap = await page.evaluate(() => {
       const next = document.querySelector('.pp-next')!.getBoundingClientRect()

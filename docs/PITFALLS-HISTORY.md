@@ -193,3 +193,13 @@ A história completa por trás de cada regra de [PITFALLS.md](./PITFALLS.md). Le
 **Causa:** a data do build não diz quando o texto mudou. A do git diz, mas o `actions/checkout` traz só o último commit por padrão, e aí todo arquivo tem a data desse commit.
 
 **Correção:** `src/lib/lastmod.ts` lê `git log -1 --format=%cs` dos arquivos de texto de cada página e devolve `undefined` num clone raso; o `check-dist` exige `lastmod` nas 54 URLs, e os três workflows fazem checkout com `fetch-depth: 0`.
+
+## Metadado não é atualização
+
+**Data:** 2026-12-10.
+
+**Sintoma:** depois do PR #7, as 54 URLs do sitemap e o `dateModified` diziam 2026-12-10. As 51 páginas de projeto só tinham ganhado o `seoTitle` no cabeçalho do `.md`; o texto delas não mudou. Ao contrário, uma mudança real na linha do projeto em `src/data/projects.ts` (stack, ano, links) não mexia na data, porque a regra só lia o `.md`.
+
+**Causa:** a regra pegava o último commit do arquivo, sem olhar o que mudou nele.
+
+**Correção:** `lastVisibleChange` (em `src/lib/lastmod.ts`) volta pelos commits dos arquivos da página e para no primeiro cujo texto visível difere do de hoje: o `.md` sem a linha `seoTitle`, as mensagens sem as `seo_*` e, para um projeto, só a sua linha em `src/data/projects.ts`. As 51 páginas voltaram a 2026-11-27. O teste monta um repositório de mentira com um commit por caso.

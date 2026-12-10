@@ -25,7 +25,7 @@ export interface Seo {
 }
 
 /** O que o SEO precisa de um projeto; `Project` de `lib/projects` satisfaz. */
-export type SeoProject = ProjectFacts & { summary: string }
+export type SeoProject = ProjectFacts & { summary: string; seoTitle: string }
 
 export const absolute = (url: string) => (url.startsWith('http') ? url : `${SITE}${url}`)
 const url = (path: string) => `${SITE}${path}`
@@ -123,7 +123,7 @@ export function homeSeo(locale: Locale, projects: SeoProject[]): Seo {
 
 export function projectSeo(locale: Locale, p: SeoProject): Seo {
   return {
-    title: m.seo_project_title({ title: p.title }, { locale }),
+    title: p.seoTitle,
     description: p.summary,
     path: projectPath(locale, p.slug),
     image: absolute(p.ogImage),

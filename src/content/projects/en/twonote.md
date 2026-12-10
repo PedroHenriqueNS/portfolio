@@ -1,5 +1,6 @@
 ---
 summary: "My first mobile app, from college: a notepad with autosave, built in Angular with Ionic."
+seoTitle: "TwoNote: mobile notepad in Ionic and Angular"
 ---
 
 My first mobile project, built to wrap up a semester in college.

@@ -31,6 +31,7 @@ const EDU_ICON = { cs: 'graduation-cap', telecom: 'radio-tower', english: 'langu
       {units.map((u) => (/^\s+$/.test(u.text) ? ' ' : u.num ? <strong class="w num">{u.text}</strong> : <span class="w">{u.text}</span>))}
     </span>
   </p>
+  <p class="about-bio">{m.about_bio({}, { locale })}</p>
   <h3 class="sr-only">{m.edu_title({}, { locale })}</h3>
   <ul class="about-edu">
     {
@@ -73,6 +74,15 @@ const EDU_ICON = { cs: 'graduation-cap', telecom: 'radio-tower', english: 'langu
     color: transparent;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+
+  /* A apresentação em texto corrido, com o nome inteiro: quieta, abaixo da frase. */
+  .about-bio {
+    position: relative;
+    max-width: 46rem;
+    font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
+    line-height: 1.6;
+    color: var(--muted);
   }
 
   .about-edu {

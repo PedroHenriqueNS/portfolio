@@ -1,5 +1,6 @@
 ---
 summary: "Clon móvil del antiguo YouTube Music que reproduce la música guardada en el dispositivo, hecho en React Native con Expo."
+seoTitle: "Youtube Music Clone: reproductor de música en React Native"
 ---
 
 Una aplicación móvil que clona el antiguo **YouTube Music**, con acceso a la música guardada localmente en el dispositivo.

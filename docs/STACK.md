@@ -36,9 +36,10 @@ Módulo do inlang, fora do `package.json`: `@inlang/plugin-message-format@4.5.0`
 - Hostinger, hospedagem compartilhada — produção em `https://pedrohenriquens.com.br`; LiteSpeed atrás da CDN da Hostinger, configurado por `public/.htaccess`.
 - GitHub Actions:
   - `.github/workflows/ci.yml` — em cada PR para a `main`: `yarn build` e `yarn test`, sem segredos. Os três workflows fazem checkout com o histórico inteiro (`fetch-depth: 0`): o `lastmod` do sitemap vem do git, e o build falha num clone raso.
-  - `.github/workflows/deploy.yml` — em push na `main`: build e `rsync --delete` do `dist/` por SSH (host key fixada, `.well-known` preservado, até 4 tentativas). Segredos no environment `Hostinger PROD`. `workflow_dispatch` é dry-run por padrão e só faz deploy real na `main`.
+  - `.github/workflows/deploy.yml` — em push na `main`: build e `rsync --delete` do `dist/` por SSH (host key fixada, `.well-known` preservado, até 4 tentativas). Segredos no environment `Hostinger PROD`. `workflow_dispatch` é dry-run por padrão e só faz deploy real na `main`. Antes do rsync guarda o sitemap no ar; depois de um deploy real, `node scripts/indexnow.mjs` avisa o IndexNow do que mudou (uma falha aparece no run; o site já está publicado).
   - `.github/workflows/publish.yml` — em push na `main`: build e cópia do `dist/` para a branch `build`.
 - jsDelivr — serve o módulo de formato de mensagens do inlang no build.
+- IndexNow (`https://api.indexnow.org/indexnow`) — recebe, a cada deploy real, as URLs do sitemap que mudaram; a chave pública está em `scripts/indexnow.mjs` e em `public/<chave>.txt`.
 
 > TODO: Quem consome a branch `build` gerada pelo `publish.yml` (prévia em outro serviço, ou nada)? Se ninguém, o workflow pode sair.
 

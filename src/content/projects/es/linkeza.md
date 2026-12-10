@@ -1,5 +1,6 @@
 ---
 summary: "Acortador de enlaces brasileño con códigos QR dinámicos y WhatsApp con rotación de agentes. Mi SaaS, hecho con Astro, NestJS y Redis."
+seoTitle: "Linkeza: acortador de enlaces con código QR dinámico"
 ---
 
 **Linkeza** es un acortador de enlaces brasileño con **códigos QR dinámicos** y enlaces de **WhatsApp con rotación de agentes**, pensado para negocios locales.

@@ -1,5 +1,6 @@
 ---
 summary: "App de escritorio en Electron para que los seeders registren comentarios en redes sociales, con UI optimista, React Query y sincronización con Supabase."
+seoTitle: "Seeding Controle: app de escritorio para seeders en Electron"
 ---
 
 Un controlador de comentarios en el que los **Seeders** de redes sociales registran sus resultados mientras trabajan.

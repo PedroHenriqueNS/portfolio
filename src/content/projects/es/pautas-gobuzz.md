@@ -1,5 +1,6 @@
 ---
 summary: "Planificador de contenidos para redes sociales, con registro y estadísticas automáticos mediante Appwrite Functions. React, Vite, ShadCN y React Query."
+seoTitle: "Pautas Gobuzz: planificador de contenidos de redes sociales"
 ---
 
 Un planificador de contenidos para publicaciones en redes sociales, en el que todo el control de los contenidos y la consulta de métricas de resultados están automatizados.

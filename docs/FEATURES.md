@@ -13,8 +13,8 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## Sobre e números
 
 - **Purpose:** dizer em uma frase a experiência e o produto atual.
-- **Behavior:** uma frase gigante cujas palavras se preenchem na ordem de leitura, com os números em gradiente de acento; no desktop a seção fica presa por cerca de 1,3 tela, no celular o preenchimento acompanha a passagem. Abaixo, chips de formação com detalhe em tooltip.
-- **Implementation:** `src/components/sections/About.astro`, cena `src/motion/about.ts`; frase na mensagem `about_sentence`, com os destaques marcados por `**…**`.
+- **Behavior:** uma frase gigante cujas palavras se preenchem na ordem de leitura, com os números em gradiente de acento; no desktop a seção fica presa por cerca de 1,3 tela, no celular o preenchimento acompanha a passagem. Abaixo, um parágrafo de apresentação em texto corrido, com o nome inteiro, o cargo, a cidade, a stack e os anos de experiência (o mesmo que o `Person` do JSON-LD diz), e chips de formação com detalhe em tooltip.
+- **Implementation:** `src/components/sections/About.astro`, cena `src/motion/about.ts`; frase na mensagem `about_sentence`, com os destaques marcados por `**…**`; apresentação em `about_bio`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)
 
@@ -93,8 +93,8 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## SEO e rotas geradas
 
 - **Purpose:** não regredir a busca em relação ao site anterior.
-- **Behavior:** cada página indexável tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 54 páginas indexáveis, com as mesmas alternativas e `x-default`, e com `lastmod` igual à data do último commit do texto da página (nunca a do build); `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex` e nenhum canonical nem `hreflang`: os endereços delas respondem 404. O GitHub tem um endereço só, `https://github.com/PedroHenriqueNS`, no link e no `sameAs` do JSON-LD.
-- **Implementation:** `src/lib/seo.ts`, `src/layouts/Base.astro`, `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`, `src/lib/lastmod.ts`, conferido por `scripts/check-dist.mjs`.
+- **Behavior:** cada página indexável tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 54 páginas indexáveis, com as mesmas alternativas e `x-default`, e com `lastmod` igual à data do último commit do texto da página (nunca a do build); `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex` e nenhum canonical nem `hreflang`: os endereços delas respondem 404. O GitHub tem um endereço só, `https://github.com/PedroHenriqueNS`, no link e no `sameAs` do JSON-LD. O título de cada projeto diz o que ele é (`seoTitle` no `.md`, até 60 caracteres). A cada deploy real, o IndexNow (`api.indexnow.org`, que repassa ao Bing e aos outros participantes) recebe as URLs novas, de `lastmod` mudado ou removidas em relação ao sitemap que estava no ar; a chave fica em `/<chave>.txt`.
+- **Implementation:** `src/lib/seo.ts`, `src/layouts/Base.astro`, `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`, `src/lib/lastmod.ts`, `scripts/indexnow.mjs`, conferido por `scripts/check-dist.mjs`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)
 

@@ -1,5 +1,6 @@
 ---
 summary: "Brazilian link shortener with dynamic QR Codes and WhatsApp links that rotate between agents. My SaaS, built with Astro, NestJS and Redis."
+seoTitle: "Linkeza: link shortener with dynamic QR Codes"
 ---
 
 **Linkeza** is a Brazilian link shortener with **dynamic QR Codes** and **WhatsApp links that rotate between agents**, made for local businesses.

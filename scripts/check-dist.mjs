@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { KEY } from './indexnow.mjs'
 
 const SITE = 'https://pedrohenriquens.com.br'
 const LANG = { 'pt-br': 'pt-BR', en: 'en-US', es: 'es' }
@@ -84,6 +85,9 @@ export function checkDist(dist, messages) {
   const llms = existsSync(join(dist, 'llms.txt')) ? readFileSync(join(dist, 'llms.txt'), 'utf8') : null
   if (llms === null) errors.push('falta llms.txt')
   else if (!/^Atualizado em \d{4}-\d{2}-\d{2}\. /m.test(llms)) errors.push('llms.txt: falta "Atualizado em AAAA-MM-DD"')
+  // A chave do IndexNow, lida pelos buscadores em https://<host>/<chave>.txt (scripts/indexnow.mjs).
+  const keyFile = join(dist, `${KEY}.txt`)
+  if (!existsSync(keyFile) || readFileSync(keyFile, 'utf8').trim() !== KEY) errors.push(`falta ${KEY}.txt com a chave do IndexNow`)
 
   for (const file of files.filter((f) => f.endsWith('.js'))) {
     if (readFileSync(join(dist, file), 'utf8').includes('paraglide')) errors.push(`${file}: contém "paraglide" (mensagem importada em script do navegador)`)

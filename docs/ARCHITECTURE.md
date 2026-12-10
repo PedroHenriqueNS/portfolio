@@ -32,7 +32,7 @@ portfolio/
 │   ├── assets/               # imagens e ícones de tecnologia (passam pelo <Image>)
 │   ├── styles/global.css     # tokens dos dois temas e regras globais
 │   └── middleware.ts         # idioma padrão do Paraglide por pedido
-├── scripts/                  # check-messages.mjs, check-dist.mjs, check-apache.sh, og-image.mjs, apache/
+├── scripts/                  # check-messages.mjs, check-dist.mjs, check-apache.sh, indexnow.mjs, og-image.mjs, apache/
 ├── tests/
 │   ├── unit/                 # Vitest
 │   └── e2e/                  # Playwright, contra o dist/
@@ -48,15 +48,15 @@ portfolio/
 | Layout base | `lang`, canonical, `hreflang` recíproco e `x-default` (nenhum dos três na 404), Open Graph, JSON-LD, tema antes da primeira pintura, `ClientRouter`, import do motion | `src/layouts/Base.astro` |
 | Caminhos | `homePath`, `projectPath`, `notFoundPath`, `pagePath`, `alternates` (mesma página nos três idiomas) | `src/i18n/routes.ts` |
 | Fatos | 17 projetos, 4 experiências, 31 competências, mapa de tecnologias e de ícones | `src/data/` |
-| Texto por idioma | mensagens de interface (110 chaves por idioma) e um `.md` por projeto e idioma | `messages/`, `src/content/projects/` |
+| Texto por idioma | mensagens de interface (110 chaves por idioma) e um `.md` por projeto e idioma (cabeçalho com `summary` e `seoTitle`, a descrição no corpo) | `messages/`, `src/content/projects/` |
 | Projetos | junta fatos e texto; falha o build se faltar o arquivo ou a descrição num idioma | `src/lib/projects.ts`, `src/content.config.ts` |
-| SEO | títulos, descrições, JSON-LD (`Person`, `WebSite`, `ProfilePage`, `ItemList`, `CreativeWork`) | `src/lib/seo.ts` |
+| SEO | títulos (o de projeto é o `seoTitle` do `.md`), descrições, JSON-LD (`Person`, `WebSite`, `ProfilePage`, `ItemList`, `CreativeWork`) | `src/lib/seo.ts` |
 | Rotas geradas | `sitemap.xml` (com `x-default` e `lastmod`) e `llms.txt` (em português, com ponteiros para EN e ES) | `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts` |
 | Datas do texto | `lastmod` do sitemap e "Atualizado em" do `llms.txt`: a data do último commit do texto de cada página (projeto: o seu `.md`; home: `messages/<idioma>.json`, `src/data/` e os `.md` do idioma) | `src/lib/lastmod.ts` |
 | Motion | um `gsap.matchMedia()`, as cenas em ordem do DOM, revert completo | `src/motion/index.ts`, `src/motion/scene.ts` |
 | Hospedagem | HTTPS, apex, URL limpa, legado, 404 por idioma, cache | `public/.htaccess` |
 | Checagens | mensagens, `dist/` e regras de hospedagem | `scripts/` |
-| Deploy | build e `rsync --delete` para a Hostinger; cópia do `dist/` na branch `build` | `.github/workflows/` |
+| Deploy | build e `rsync --delete` para a Hostinger; depois, o IndexNow recebe as URLs do sitemap mudadas em relação ao que estava no ar (`scripts/indexnow.mjs`); cópia do `dist/` na branch `build` | `.github/workflows/` |
 
 ## Ciclo de vida do motion
 

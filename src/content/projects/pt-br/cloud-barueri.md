@@ -1,5 +1,6 @@
 ---
 summary: "Armazenamento de arquivos grandes em servidor local com interface no estilo Google Drive: React.js, API em Node.js e MySQL, rodando em Docker."
+seoTitle: "Cloud Barueri: armazenamento de arquivos em servidor local"
 ---
 
 Uma aplicação web para armazenar arquivos grandes em um servidor local específico.

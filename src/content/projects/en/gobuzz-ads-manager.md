@@ -1,5 +1,6 @@
 ---
 summary: "Meta ads manager in Next.js: publishing, automatic scheduling and insights, with all the logic on the server and the data in Appwrite."
+seoTitle: "Gobuzz Ads Manager: Meta ads manager in Next.js"
 ---
 
 A **Meta** ads manager for publishing new ads, scheduling automatic ones and viewing insights about them.

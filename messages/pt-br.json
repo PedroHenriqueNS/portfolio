@@ -18,6 +18,7 @@
   "hero_cta_resume_en_label": "Baixar currículo em inglês (PDF)",
   "about_title": "Sobre",
   "about_sentence": "**5+ anos** e **10+ apps** para **milhares de usuários** depois, hoje construo o **Linkeza**.",
+  "about_bio": "Sou Pedro Henrique do Nascimento Silva, engenheiro de software full stack em Carapicuíba, SP (Grande São Paulo). Há mais de 5 anos trabalho com TypeScript: React, Next.js e React Native no front, Node.js e NestJS na AWS no back, com filas em RabbitMQ e SQS e Kubernetes. Hoje construo o Linkeza, meu SaaS.",
   "edu_title": "Formação",
   "edu_cs_label": "Ciência da Computação",
   "edu_cs_detail": "Bacharelado · Universidade Anhembi Morumbi, 2025",
@@ -105,7 +106,6 @@
   "seo_home_title": "Pedro Henrique | Engenheiro de software full stack",
   "seo_home_description": "Engenheiro de software full stack há mais de 5 anos, com React, Next.js, React Native, NestJS e AWS. Fundador do Linkeza. Veja projetos e experiência.",
   "seo_home_image_alt": "Pedro Henrique, engenheiro de software full stack: React, Next.js, React Native, NestJS e AWS",
-  "seo_project_title": "{title} | Projeto de Pedro Henrique",
   "seo_site_name": "Pedro Henrique | Portfólio",
   "seo_projects_list": "Projetos de Pedro Henrique",
   "seo_person_description": "Engenheiro de software full stack com mais de 5 anos de experiência em TypeScript (React, Next.js, React Native, Node.js e NestJS) na AWS, sistemas orientados a eventos com RabbitMQ e SQS, e Kubernetes com ArgoCD e Grafana."

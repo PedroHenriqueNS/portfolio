@@ -3,7 +3,7 @@ import { PROJECTS } from '@/data/projects'
 import { homeSeo, notFoundSeo, projectSeo } from '@/lib/seo'
 
 const SITE = 'https://pedrohenriquens.com.br'
-const projects = PROJECTS.map((p) => ({ ...p, summary: `Resumo de ${p.title}.` }))
+const projects = PROJECTS.map((p) => ({ ...p, summary: `Resumo de ${p.title}.`, seoTitle: `${p.title}: o que é` }))
 const graph = (ld: object) => (ld as { '@graph': Record<string, unknown>[] })['@graph']
 const types = (ld: object) => graph(ld).map((n) => n['@type'])
 
@@ -28,6 +28,7 @@ describe('seo', () => {
     const seo = projectSeo('es', p)
     expect(seo.path).toBe('/es/proyectos/je-modesto')
     expect(seo.type).toBe('article')
+    expect(seo.title).toBe(p.seoTitle)
     expect(seo.date).toBe('2026-08')
     expect(types(seo.jsonLd)).toEqual(expect.arrayContaining(['CreativeWork', 'BreadcrumbList']))
     const work = graph(seo.jsonLd).find((n) => n['@type'] === 'CreativeWork')!

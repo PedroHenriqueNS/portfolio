@@ -20,6 +20,8 @@ describe('data', () => {
     const titles = (slug: string) => PROJECTS.find((p) => p.slug === slug)!.stack.map((t) => TECH[t].title)
     expect(titles('youtube-music-clone')).toEqual(['React Native', 'Expo'])
     expect(titles('sodieasy')).toEqual(['React Native', 'Expo', 'Node.js', 'Express'])
+    // https://github.com/linkeza só tem o repositório .github: link de código ali não leva a código nenhum.
+    expect(PROJECTS.find((p) => p.slug === 'linkeza')!.repoUrl).toBeUndefined()
   })
   it('skills and experiences', () => {
     expect(SKILLS).toHaveLength(31)

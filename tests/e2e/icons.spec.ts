@@ -71,9 +71,13 @@ for (const path of ['/', '/en', '/es']) test(`${path}: ações do hero em uma li
 
 test('ícones na página do projeto', async ({ page }) => {
   await page.goto('/projetos/linkeza')
-  for (const sel of ['.pp-back', '.pp-kind', '.pp-date', '.pp-action[data-link="site"]', '.pp-action[data-link="code"]', '.pp-next']) {
+  for (const sel of ['.pp-back', '.pp-kind', '.pp-date', '.pp-action[data-link="site"]', '.pp-lock', '.pp-next']) {
     await expect(icon(page.locator(sel).first()), sel).not.toHaveCount(0)
   }
+  await expectAllDecorative(page)
+  // O Linkeza não tem código público; o link de código fica num projeto que tem.
+  await page.goto('/projetos/youtube-music-clone')
+  await expect(icon(page.locator('.pp-action[data-link="code"]').first())).not.toHaveCount(0)
   await expectAllDecorative(page)
 })
 

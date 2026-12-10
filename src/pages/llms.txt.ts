@@ -7,7 +7,7 @@ import { CONTACTS } from '@/data/site'
 import { getProjects, isPublic, type Project } from '@/lib/projects'
 import { formatPeriod } from '@/lib/format'
 import { KNOWS_ABOUT, NAME, SITE } from '@/lib/seo'
-import { homeSources, lastCommitDate } from '@/lib/lastmod'
+import { homeSources, lastVisibleChange } from '@/lib/lastmod'
 
 const locale = 'pt-br'
 type Message = (inputs: object, options: { locale: typeof locale }) => string
@@ -15,7 +15,7 @@ const msg = (key: string) => (m as unknown as Record<string, Message>)[key]({}, 
 
 /** Resumo em Markdown para assistentes de IA (https://llmstxt.org), em português, com links para EN e ES. */
 export const GET: APIRoute = async () => {
-  const updated = lastCommitDate(...homeSources(locale), 'src/pages/llms.txt.ts')
+  const updated = lastVisibleChange([...homeSources(locale), 'src/pages/llms.txt.ts'])
   const projects = await getProjects(locale)
   const project = (p: Project) => {
     const links = [isPublic(p.projectUrl) && `site: ${p.projectUrl}`, isPublic(p.repoUrl) && `código: ${p.repoUrl}`]

@@ -84,4 +84,8 @@ Um projeto novo muda três números: `17` em `scripts/check-apache.sh` (+1 por p
 
 ### O build precisa do histórico do git
 
-O `lastmod` do sitemap e o "Atualizado em" do `llms.txt` são a data do último commit do texto de cada página (`src/lib/lastmod.ts`), nunca a do build. Num clone raso não há essa data: o `check-dist` falha. Todo checkout que builda usa `fetch-depth: 0`; um projeto ou idioma novo entra na data quando o seu `.md` tiver commit. [História](./PITFALLS-HISTORY.md#o-build-precisa-do-histórico-do-git)
+O `lastmod` do sitemap, o `dateModified` do JSON-LD e o "Atualizado em" do `llms.txt` são a data do último commit que mudou o texto visível de cada página (`src/lib/lastmod.ts`), nunca a do build. Num clone raso não há essa data: o `check-dist` falha. Todo checkout que builda usa `fetch-depth: 0`; um projeto ou idioma novo entra na data quando o seu `.md` tiver commit. [História](./PITFALLS-HISTORY.md#o-build-precisa-do-histórico-do-git)
+
+### Metadado não é atualização
+
+Um commit que só muda o `seoTitle` de um `.md`, mensagens `seo_*` ou a linha de outro projeto em `src/data/projects.ts` não muda a data de nenhuma página: `lastmod.ts` compara o texto visível de cada versão, não a data do arquivo. Um campo novo de cabeçalho que não aparece na página entra em `visible()` junto com o `seoTitle`. [História](./PITFALLS-HISTORY.md#metadado-não-é-atualização)

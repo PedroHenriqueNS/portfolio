@@ -1,6 +1,6 @@
 ---
 summary: "Campaña de reelección de Eduardo Boigues en Itaquaquecetuba (SP), 2024: sitio con formulario de ideas enviado a una API. React.js, Vite y Tailwind CSS."
-seoTitle: "Eduardo Boigues: sitio de campaña en Itaquaquecetuba"
+seoTitle: "Eduardo Boigues: sitio de campaña en Itaquaquecetuba (2024)"
 ---
 
 Una página web para presentar al candidato a la reelección como alcalde de Itaquaquecetuba, SP, en 2024, e invitar a los votantes a proponer ideas para el próximo gobierno.

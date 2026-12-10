@@ -17,6 +17,10 @@ describe('seo', () => {
     expect(list.itemListElement).toHaveLength(17)
     expect(list.itemListElement[0].item.url).toBe(`${SITE}/en/projects/linkeza`)
     expect(homeSeo('pt-br', projects).path).toBe('/')
+    // O nome do site é o mesmo nos três idiomas e igual ao og:site_name.
+    for (const l of ['pt-br', 'en', 'es'] as const) {
+      expect(graph(homeSeo(l, projects).jsonLd).find((n) => n['@type'] === 'WebSite')!.name).toBe('Pedro Henrique')
+    }
     // Mesmo @id em todos os idiomas, então a mesma url.
     for (const l of ['pt-br', 'en', 'es'] as const) {
       expect(graph(homeSeo(l, projects).jsonLd).find((n) => n['@type'] === 'Person')!.url).toBe(`${SITE}/`)
@@ -35,7 +39,10 @@ describe('seo', () => {
     expect(work.inLanguage).toBe('es')
     const crumbs = graph(seo.jsonLd).find((n) => n['@type'] === 'BreadcrumbList') as { itemListElement: { item: string }[] }
     expect(crumbs.itemListElement[0].item).toBe(`${SITE}/es`)
-    expect(crumbs.itemListElement[2].item).toBe(`${SITE}/es/proyectos/je-modesto`)
+    expect(crumbs.itemListElement).toHaveLength(2)
+    expect(crumbs.itemListElement[1].item).toBe(`${SITE}/es/proyectos/je-modesto`)
+    expect(work.translationOfWork).toEqual({ '@id': `${SITE}/projetos/je-modesto#projeto` })
+    expect(graph(projectSeo('pt-br', p).jsonLd).find((n) => n['@type'] === 'CreativeWork')!.translationOfWork).toBeUndefined()
     expect(seo.image).toBe(`${SITE}/og/je-modesto.jpg`)
   })
 

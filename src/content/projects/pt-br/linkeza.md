@@ -1,5 +1,6 @@
 ---
 summary: "Encurtador de links brasileiro com QR Code dinâmico e WhatsApp com rodízio de atendentes. Meu SaaS, feito com Astro, NestJS e Redis."
+seoTitle: "Linkeza: encurtador de links com QR Code dinâmico"
 ---
 
 O **Linkeza** é um encurtador de links brasileiro com **QR Code dinâmico** e link de **WhatsApp com rodízio de atendentes**, pensado para negócios locais.

@@ -1,5 +1,6 @@
 ---
 summary: "Sitio institucional de WSA Mármores e Granitos: galería de obras, catálogo de piedras y contacto con mapa. React, Vite, Tailwind CSS y animaciones GSAP."
+seoTitle: "WSA Mármores e Granitos: sitio institucional en React"
 ---
 
 Sitio institucional de una marmolería, con landing page, página sobre la empresa, galería de obras por categoría, catálogo de piedras y contacto con mapa de **Google Maps**.

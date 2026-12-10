@@ -1,5 +1,6 @@
 ---
 summary: "Plataforma de campanha de Clau Camargo (2026): moldura de foto no navegador, molduras de apoiadores, vídeos por cidade para QR Codes e colinha em canvas."
+seoTitle: "Clau Camargo: plataforma de campanha com molduras de foto"
 ---
 
 Site de campanha da candidata a deputada estadual Clau Camargo em 2026, que cresceu de um gerador de moldura de foto para uma plataforma com várias frentes.

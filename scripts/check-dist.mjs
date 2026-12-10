@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { KEY } from './indexnow.mjs'
 
 const SITE = 'https://pedrohenriquens.com.br'
 const LANG = { 'pt-br': 'pt-BR', en: 'en-US', es: 'es' }
@@ -33,13 +34,19 @@ export function checkDist(dist, messages) {
     if (lang !== LANG[locale]) errors.push(`${file}: lang="${lang}", esperava "${LANG[locale]}"`)
 
     const canonical = [...html.matchAll(/<link[^>]*rel="canonical"[^>]*>/g)].map((t) => attr(t[0], 'href'))
-    if (canonical.length !== 1 || canonical[0] !== SITE + path) errors.push(`${file}: canonical ${canonical.join(', ') || 'ausente'}, esperava ${SITE + path}`)
-
-    const alts = Object.fromEntries(
-      [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang[^>]*>/g)].map((t) => [attr(t[0], 'hreflang'), attr(t[0], 'href')]),
-    )
-    for (const h of HREFLANG) if (!alts[h]) errors.push(`${file}: falta hreflang="${h}"`)
-    hreflangs.set(SITE + path, { file, alts })
+    const altTags = [...html.matchAll(/<link[^>]*rel="alternate"[^>]*hreflang[^>]*>/g)]
+    const notFound = path.endsWith('/404')
+    const noindex = /<meta name="robots" content="noindex"/.test(html)
+    if (noindex !== notFound) errors.push(`${file}: noindex ${noindex ? 'numa página indexável' : 'ausente na 404'}`)
+    if (notFound) {
+      // /404, /en/404 e /es/404 respondem 404: a página não aponta para nenhum endereço canônico.
+      if (canonical.length || altTags.length) errors.push(`${file}: a 404 não deve ter canonical nem hreflang`)
+    } else {
+      if (canonical.length !== 1 || canonical[0] !== SITE + path) errors.push(`${file}: canonical ${canonical.join(', ') || 'ausente'}, esperava ${SITE + path}`)
+      const alts = Object.fromEntries(altTags.map((t) => [attr(t[0], 'hreflang'), attr(t[0], 'href')]))
+      for (const h of HREFLANG) if (!alts[h]) errors.push(`${file}: falta hreflang="${h}"`)
+      hreflangs.set(SITE + path, { file, alts })
+    }
 
     const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
     if (!ld.length) errors.push(`${file}: sem JSON-LD`)
@@ -70,7 +77,17 @@ export function checkDist(dist, messages) {
   const sitemap = existsSync(join(dist, 'sitemap.xml')) ? readFileSync(join(dist, 'sitemap.xml'), 'utf8') : ''
   const locs = sitemap.match(/<loc>/g)?.length ?? 0
   if (locs !== SITEMAP_URLS) errors.push(`sitemap.xml: ${locs} <loc>, esperava ${SITEMAP_URLS}`)
-  if (!existsSync(join(dist, 'llms.txt'))) errors.push('falta llms.txt')
+  const xDefault = sitemap.match(/hreflang="x-default"/g)?.length ?? 0
+  if (xDefault !== SITEMAP_URLS) errors.push(`sitemap.xml: ${xDefault} x-default, esperava ${SITEMAP_URLS}`)
+  // A data vem do git (src/lib/lastmod.ts); num clone raso ela some, e o build tem de falhar.
+  const lastmods = sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)?.length ?? 0
+  if (lastmods !== SITEMAP_URLS) errors.push(`sitemap.xml: ${lastmods} <lastmod> com data, esperava ${SITEMAP_URLS} (o build precisa do histórico do git: fetch-depth: 0)`)
+  const llms = existsSync(join(dist, 'llms.txt')) ? readFileSync(join(dist, 'llms.txt'), 'utf8') : null
+  if (llms === null) errors.push('falta llms.txt')
+  else if (!/^Atualizado em \d{4}-\d{2}-\d{2}\. /m.test(llms)) errors.push('llms.txt: falta "Atualizado em AAAA-MM-DD"')
+  // A chave do IndexNow, lida pelos buscadores em https://<host>/<chave>.txt (scripts/indexnow.mjs).
+  const keyFile = join(dist, `${KEY}.txt`)
+  if (!existsSync(keyFile) || readFileSync(keyFile, 'utf8').trim() !== KEY) errors.push(`falta ${KEY}.txt com a chave do IndexNow`)
 
   for (const file of files.filter((f) => f.endsWith('.js'))) {
     if (readFileSync(join(dist, file), 'utf8').includes('paraglide')) errors.push(`${file}: contém "paraglide" (mensagem importada em script do navegador)`)

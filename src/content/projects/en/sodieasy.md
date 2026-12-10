@@ -1,5 +1,6 @@
 ---
 summary: "Mobile app for building quotes for Sodimac construction materials by product ID, with a Node.js API that scrapes the prices."
+seoTitle: "SodiEasy: quote app for construction materials"
 ---
 
 A mobile app for putting together quotes for construction materials available at **Sodimac**.

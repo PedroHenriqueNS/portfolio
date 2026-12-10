@@ -1,5 +1,6 @@
 ---
 summary: "Campaign platform for Clau Camargo (2026): in-browser photo frames, supporter frames, per-city videos for QR Codes and a ballot cheat sheet in canvas."
+seoTitle: "Clau Camargo: campaign platform with photo frames"
 ---
 
 Campaign site for Clau Camargo, a 2026 candidate for state representative, that grew from a photo frame generator into a platform with several fronts.

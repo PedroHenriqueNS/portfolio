@@ -1,5 +1,6 @@
 ---
 summary: "App de escritorio que recorta PDFs automáticamente, hecha para reportes de Power BI: Electron y React en el front, API local en Flask (Python) en el back."
+seoTitle: "Auto Crop PDF: recorte automático de PDFs de Power BI"
 ---
 
 Una aplicación de escritorio para recortar PDFs automáticamente.

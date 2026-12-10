@@ -4,6 +4,8 @@ import { PROJECTS, type ProjectFacts } from '@/data/projects'
 
 export interface Project extends ProjectFacts {
   summary: string
+  /** Título da página do projeto (o <title>): o que o projeto é, até 60 caracteres. */
+  seoTitle: string
   /** Descrição do projeto, renderizada no idioma pedido. */
   Content: Awaited<ReturnType<typeof render>>['Content']
 }
@@ -24,7 +26,7 @@ export async function getProjects(locale: Locale): Promise<Project[]> {
       if (!entry) throw new Error(`Falta src/content/projects/${locale}/${facts.slug}.md`)
       if (!entry.body?.trim()) throw new Error(`src/content/projects/${locale}/${facts.slug}.md está sem descrição`)
       const { Content } = await render(entry)
-      return { ...facts, summary: entry.data.summary, Content }
+      return { ...facts, summary: entry.data.summary, seoTitle: entry.data.seoTitle, Content }
     }),
   )
 }

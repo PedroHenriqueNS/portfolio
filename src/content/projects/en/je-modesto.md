@@ -1,5 +1,6 @@
 ---
 summary: "Campaign site for Jé Modesto (2026): badge generator with the photo processed only in the browser via Canvas API, with HEIC support. React 19 and Vitest."
+seoTitle: "Jé Modesto: campaign site with a badge generator (2026)"
 ---
 
 Campaign site for Jé Modesto, a 2026 candidate for state representative in southwestern São Paulo state: supporters upload a photo, position it inside the campaign's official badge and download an image ready to share.

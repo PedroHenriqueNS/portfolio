@@ -1,5 +1,6 @@
 ---
 summary: "Gerenciador de pautas para redes sociais, com registro e estatísticas automáticos via Appwrite Functions. React, Vite, ShadCN e React Query."
+seoTitle: "Pautas Gobuzz: gerenciador de pautas para redes sociais"
 ---
 
 Um gerenciador de pautas para publicações de redes sociais, em que todo o processo de controle de pautas e de visualização de insights dos resultados é automatizado.

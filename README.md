@@ -33,7 +33,7 @@ Só faz GET e HEAD. A pasta do host de teste fica fora de `public_html/`; dentro
 ## Adicionar um projeto
 
 1. Os fatos em `src/data/projects.ts` (e a imagem em `src/assets/images/`).
-2. O texto nos três idiomas: `src/content/projects/{pt-br,en,es}/<slug>.md` (`summary` no cabeçalho, a descrição no corpo; vazio falha o build).
+2. O texto nos três idiomas: `src/content/projects/{pt-br,en,es}/<slug>.md` (`summary` e `seoTitle` no cabeçalho, a descrição no corpo; vazio, ou `seoTitle` com mais de 60 caracteres, falha o build). O `seoTitle` é o `<title>` da página: o nome e o que o projeto é, no formato `Nome: o que é`.
 3. Os números literais: `17` em `scripts/check-apache.sh` (+1 por projeto) e `57` e `54` em `scripts/check-dist.mjs` (páginas e URLs do sitemap, +3 cada).
 
 ## Documentação

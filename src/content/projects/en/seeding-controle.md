@@ -1,5 +1,6 @@
 ---
 summary: "Electron desktop app where seeders log social media comments, with an optimistic UI, React Query and cloud sync through Supabase."
+seoTitle: "Seeding Controle: Electron desktop app for seeders"
 ---
 
 A comment tracker where social media **Seeders** log their results as they work.

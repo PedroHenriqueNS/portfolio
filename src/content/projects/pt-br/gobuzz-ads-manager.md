@@ -1,5 +1,6 @@
 ---
 summary: "Gerenciador de anúncios da Meta em Next.js: publicação, agendamento automático e insights, com toda a lógica no servidor e dados no Appwrite."
+seoTitle: "Gobuzz Ads Manager: gestor de anúncios da Meta em Next.js"
 ---
 
 Um gerenciador de anúncios da **Meta**, em que é possível publicar novos anúncios, programar anúncios automáticos e visualizar insights sobre eles.

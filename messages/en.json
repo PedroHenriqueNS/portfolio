@@ -18,6 +18,7 @@
   "hero_cta_resume_en_label": "Download resume in English (PDF)",
   "about_title": "About",
   "about_sentence": "**5+ years**, **10+ apps** and **thousands of users** later, I’m building **Linkeza**.",
+  "about_bio": "I’m Pedro Henrique do Nascimento Silva, a full-stack software engineer based in Carapicuíba, Greater São Paulo, Brazil. For more than 5 years I’ve worked in TypeScript: React, Next.js and React Native on the front end; Node.js and NestJS on AWS for the back end, with RabbitMQ and SQS queues, plus Kubernetes. Today I’m building Linkeza, my own SaaS.",
   "edu_title": "Education",
   "edu_cs_label": "Computer Science",
   "edu_cs_detail": "Bachelor's degree · Universidade Anhembi Morumbi, 2025",
@@ -86,8 +87,8 @@
   "contact_github": "GitHub",
   "contact_new_tab": "(opens in a new tab)",
   "footer_copyright": "© {year} Pedro Henrique do Nascimento Silva",
+  "footer_llms": "Site summary for AI",
   "project_breadcrumb_home": "Home",
-  "project_breadcrumb_projects": "Projects",
   "project_date": "Date",
   "project_about": "About the project",
   "project_stack": "Stack",
@@ -105,8 +106,6 @@
   "seo_home_title": "Pedro Henrique | Full-stack software engineer",
   "seo_home_description": "Full-stack software engineer with 5+ years in React, Next.js, React Native, NestJS and AWS. Founder of Linkeza. See my projects and experience.",
   "seo_home_image_alt": "Pedro Henrique, full-stack software engineer: React, Next.js, React Native, NestJS and AWS",
-  "seo_project_title": "{title} | Project by Pedro Henrique",
-  "seo_site_name": "Pedro Henrique | Portfolio",
   "seo_projects_list": "Projects by Pedro Henrique",
   "seo_person_description": "Full-stack software engineer with 5+ years of experience in TypeScript (React, Next.js, React Native, Node.js and NestJS) on AWS, event-driven systems with RabbitMQ and SQS, and Kubernetes with ArgoCD and Grafana."
 }

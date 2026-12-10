@@ -1,5 +1,6 @@
 ---
 summary: "Desktop GUI in Python (CustomTkinter) for yt-dlp: downloads videos from any supported site and converts quality and format."
+seoTitle: "YT DLP GUI: Python desktop interface for yt-dlp"
 ---
 
 A desktop app for downloading videos from any site that **yt_dlp** supports.

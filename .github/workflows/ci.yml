@@ -17,6 +17,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # O lastmod do sitemap é a data do último commit de cada texto (src/lib/lastmod.ts).
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4

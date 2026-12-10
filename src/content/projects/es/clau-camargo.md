@@ -1,5 +1,6 @@
 ---
 summary: "Plataforma de campaña de Clau Camargo (2026): marcos de foto en el navegador y de simpatizantes, videos por ciudad para QR y guía de votación en canvas."
+seoTitle: "Clau Camargo: plataforma de campaña con marcos de foto"
 ---
 
 Sitio de campaña de Clau Camargo, candidata a diputada estatal en 2026, que creció de un generador de marcos de foto a una plataforma con varios frentes.

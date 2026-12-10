@@ -62,7 +62,7 @@ not_found() { # $1 pedido, $2 arquivo de dist/
   row "$1" "$(cat "$TMP/code") $body" "404 corpo=$2"
 }
 
-for p in / /en /es /sitemap.xml /llms.txt /robots.txt; do row "$p" "$(got "$p")" "200"; done
+for p in / /en /es /sitemap.xml /llms.txt /robots.txt /3f7352293b3a6b1e1a1245dd5f262758.txt; do row "$p" "$(got "$p")" "200"; done
 for f in dist/projetos/*.html; do
   s=$(basename "$f" .html)
   for p in "/projetos/$s" "/en/projects/$s" "/es/proyectos/$s"; do row "$p" "$(got "$p")" "200"; done

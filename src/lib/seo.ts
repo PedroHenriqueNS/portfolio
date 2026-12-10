@@ -1,10 +1,11 @@
 import * as m from '@/paraglide/messages.js'
-import { HTML_LANG, type Locale } from '@/i18n/locales'
+import { DEFAULT_LOCALE, HTML_LANG, type Locale } from '@/i18n/locales'
 import { homePath, notFoundPath, projectPath } from '@/i18n/routes'
 import type { ProjectFacts } from '@/data/projects'
 import { TECH } from '@/data/tech'
 import { CONTACTS } from '@/data/site'
 import { isPublic } from '@/lib/projects'
+import { homeLastmod, projectLastmod } from '@/lib/lastmod'
 
 export const SITE = 'https://pedrohenriquens.com.br'
 const PERSON_ID = `${SITE}/#pessoa`
@@ -25,7 +26,7 @@ export interface Seo {
 }
 
 /** O que o SEO precisa de um projeto; `Project` de `lib/projects` satisfaz. */
-export type SeoProject = ProjectFacts & { summary: string }
+export type SeoProject = ProjectFacts & { summary: string; seoTitle: string }
 
 export const absolute = (url: string) => (url.startsWith('http') ? url : `${SITE}${url}`)
 const url = (path: string) => `${SITE}${path}`
@@ -66,8 +67,9 @@ const person = (locale: Locale) => ({
     credentialCategory: 'degree',
     recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Universidade Anhembi Morumbi' },
   },
-  worksFor: { '@type': 'Organization', name: 'Linkeza', url: 'https://linkeza.com' },
-  sameAs: ['https://github.com/PedroHenriqueNS', CONTACTS.linkedin.href],
+  // O mesmo @id que o site do Linkeza usa para a organização.
+  worksFor: { '@type': 'Organization', '@id': 'https://linkeza.com/#organization', name: 'Linkeza', url: 'https://linkeza.com', founder: { '@id': PERSON_ID } },
+  sameAs: [CONTACTS.github.href, CONTACTS.linkedin.href],
 })
 
 const creativeWork = (locale: Locale, p: SeoProject) => ({
@@ -81,6 +83,8 @@ const creativeWork = (locale: Locale, p: SeoProject) => ({
   keywords: p.stack.map((t) => TECH[t].title).join(', '),
   creator: { '@id': PERSON_ID },
   inLanguage: HTML_LANG[locale],
+  // EN e ES são traduções da página em português: a mesma obra nos três idiomas.
+  ...(locale !== DEFAULT_LOCALE && { translationOfWork: { '@id': `${url(projectPath(DEFAULT_LOCALE, p.slug))}#projeto` } }),
   ...((isPublic(p.projectUrl) || isPublic(p.repoUrl)) && { sameAs: [p.projectUrl, p.repoUrl].filter(isPublic) }),
 })
 
@@ -100,7 +104,8 @@ export function homeSeo(locale: Locale, projects: SeoProject[]): Seo {
       '@context': 'https://schema.org',
       '@graph': [
         person(locale),
-        { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE}/`, name: m.seo_site_name({}, { locale }), inLanguage, publisher: { '@id': PERSON_ID } },
+        // Nome do site igual ao og:site_name e o mesmo nos três idiomas: é o que o Google mostra como nome do site.
+        { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE}/`, name: 'Pedro Henrique', alternateName: [NAME, 'pedrohenriquens.com.br'], inLanguage, publisher: { '@id': PERSON_ID } },
         {
           '@type': 'ProfilePage',
           '@id': `${url(path)}#perfil`,
@@ -109,6 +114,7 @@ export function homeSeo(locale: Locale, projects: SeoProject[]): Seo {
           description,
           isPartOf: { '@id': WEBSITE_ID },
           mainEntity: { '@id': PERSON_ID },
+          dateModified: homeLastmod(locale),
           inLanguage,
         },
         {
@@ -123,7 +129,7 @@ export function homeSeo(locale: Locale, projects: SeoProject[]): Seo {
 
 export function projectSeo(locale: Locale, p: SeoProject): Seo {
   return {
-    title: m.seo_project_title({ title: p.title }, { locale }),
+    title: p.seoTitle,
     description: p.summary,
     path: projectPath(locale, p.slug),
     image: absolute(p.ogImage),
@@ -133,13 +139,17 @@ export function projectSeo(locale: Locale, p: SeoProject): Seo {
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
-        { ...creativeWork(locale, p), creator: { '@type': 'Person', '@id': PERSON_ID, name: NAME, url: `${SITE}/` } },
+        {
+          ...creativeWork(locale, p),
+          dateModified: projectLastmod(locale, p.slug),
+          creator: { '@type': 'Person', '@id': PERSON_ID, name: NAME, url: `${SITE}/` },
+        },
         {
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: m.project_breadcrumb_home({}, { locale }), item: url(homePath(locale)) },
-            { '@type': 'ListItem', position: 2, name: m.project_breadcrumb_projects({}, { locale }), item: `${url(homePath(locale))}#projects` },
-            { '@type': 'ListItem', position: 3, name: p.title, item: url(projectPath(locale, p.slug)) },
+            // Sem o nível "Projetos": ele seria /#projects, e o Google ignora o fragmento (vira a mesma URL da home).
+            { '@type': 'ListItem', position: 2, name: p.title, item: url(projectPath(locale, p.slug)) },
           ],
         },
       ],

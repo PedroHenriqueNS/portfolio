@@ -1,5 +1,6 @@
 ---
 summary: "App móvil para cotizar materiales de construcción de Sodimac por ID de producto, con una API en Node.js que obtiene los precios por web scraping."
+seoTitle: "SodiEasy: app para cotizar materiales de construcción"
 ---
 
 Una aplicación móvil para armar cotizaciones de materiales de construcción con productos disponibles en **Sodimac**.

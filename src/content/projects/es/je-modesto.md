@@ -1,5 +1,6 @@
 ---
 summary: "Sitio de campaña de Jé Modesto (2026): generador de sellos con la foto procesada solo en el navegador vía Canvas API, compatible con HEIC. React 19 y Vitest."
+seoTitle: "Jé Modesto: sitio de campaña con generador de sellos (2026)"
 ---
 
 Sitio de campaña de Jé Modesto, candidato a diputado estatal en el suroeste del estado de São Paulo, en 2026: el simpatizante sube una foto, la acomoda dentro del sello oficial de la campaña y descarga la imagen lista para compartir.

@@ -1,5 +1,6 @@
 ---
 summary: "Content planner for social media, with logging and stats automated through Appwrite Functions. React, Vite, ShadCN and React Query."
+seoTitle: "Pautas Gobuzz: social media content planner"
 ---
 
 A content planner for social media posts, where the whole process of tracking content and viewing performance insights is automated.

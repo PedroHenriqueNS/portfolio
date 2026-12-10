@@ -1,5 +1,6 @@
 ---
 summary: "Business site for WSA Mármores e Granitos: project gallery, stone catalog and contact with a map. React, Vite, Tailwind CSS and GSAP animations."
+seoTitle: "WSA Mármores e Granitos: business site in React"
 ---
 
 Business site for a marble and granite shop, with a landing page, an about page, a project gallery by category, a stone catalog and a contact page with a **Google Maps** map.

@@ -17,11 +17,12 @@ export function localeOf(path: string): Locale {
   return LOCALES.find((l) => l !== DEFAULT_LOCALE && l === first) ?? DEFAULT_LOCALE
 }
 
+/** A mesma página nos três idiomas. A 404 não tem endereço próprio (/en/404 responde 404): leva à home de cada idioma. */
 export function alternates(path: string): Record<Locale, string> {
   const from = localeOf(path)
   const rest = path.slice(prefix(from).length).replace(/^\/$/, '') //'' | '/404' | '/projetos/x'
   const slug = rest.startsWith(`/${SEGMENT[from]}/`) ? rest.slice(SEGMENT[from].length + 2) : null
   return Object.fromEntries(
-    LOCALES.map((l) => [l, slug ? projectPath(l, slug) : prefix(l) + rest || '/']),
+    LOCALES.map((l) => [l, slug ? projectPath(l, slug) : rest === '/404' ? homePath(l) : prefix(l) + rest || '/']),
   ) as Record<Locale, string>
 }

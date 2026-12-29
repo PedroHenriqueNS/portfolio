@@ -18,7 +18,7 @@ O site existe para o Pedro conseguir trabalho: vaga CLT, vaga PJ ou projetos com
 - A mesma informação do site anterior, com menos texto e mais desenho.
 - Motion em todas as seções, com o scroll como motor principal, sem deixar de ser minimalista.
 - Versão própria para o celular: uma seção pode ter desenho e motion diferentes abaixo de 768 px.
-- Todo projeto tem página de detalhes; os 5 destaques ficam num palco e os outros 12 numa lista.
+- Todo projeto tem página de detalhes; os 5 destaques ficam num palco e os outros 13 numa lista.
 - Três idiomas: português do Brasil, inglês americano e espanhol neutro latino-americano.
 - Dizer o que o Pedro procura (vaga CLT, vaga PJ, projetos freelance) na home e no `/llms.txt`, nos três idiomas da home.
 - Não regredir SEO: as mesmas URLs em português, metadados, dados estruturados, `sitemap.xml` e `llms.txt`.
@@ -41,7 +41,7 @@ Também são falhas, mesmo funcionando:
 
 ## Métricas de sucesso
 
-- As 17 páginas de projeto, a home e a 404 existem em `dist/` nos três idiomas (57 páginas), com `sitemap.xml` e `llms.txt`; o build falha se uma página perder canonical, JSON-LD ou `hreflang` recíproco, ou se faltar texto num idioma.
+- As 18 páginas de projeto, a home e a 404 existem em `dist/` nos três idiomas (60 páginas), com `sitemap.xml` e `llms.txt`; o build falha se uma página perder canonical, JSON-LD ou `hreflang` recíproco, ou se faltar texto num idioma.
 - O seletor de idioma leva à mesma página e à mesma seção nos outros dois idiomas; nenhuma frase aparece cortada em inglês ou espanhol.
 - Cada URL canônica responde 200 direto, sem redirect, com o HTML completo sem JavaScript.
 - Em 1440 px e 390 px, nos temas claro e escuro: nenhuma rolagem horizontal, nenhum texto cortado, nenhum corte seco.

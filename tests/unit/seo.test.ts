@@ -14,7 +14,7 @@ describe('seo', () => {
     expect(seo.type).toBe('profile')
     expect(types(seo.jsonLd)).toEqual(expect.arrayContaining(['Person', 'WebSite', 'ProfilePage', 'ItemList']))
     const list = graph(seo.jsonLd).find((n) => n['@type'] === 'ItemList') as { itemListElement: { item: { url: string } }[] }
-    expect(list.itemListElement).toHaveLength(17)
+    expect(list.itemListElement).toHaveLength(18)
     expect(list.itemListElement[0].item.url).toBe(`${SITE}/en/projects/linkeza`)
     expect(homeSeo('pt-br', projects).path).toBe('/')
     // O nome do site é o mesmo nos três idiomas e igual ao og:site_name.

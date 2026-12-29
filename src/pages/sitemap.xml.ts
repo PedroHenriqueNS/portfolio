@@ -5,7 +5,7 @@ import { PROJECTS } from '@/data/projects'
 import { SITE } from '@/lib/seo'
 import { homeLastmod, projectLastmod } from '@/lib/lastmod'
 
-/** As 54 páginas indexáveis (home e projetos nos três idiomas), cada uma com suas alternativas e a data do último commit do seu texto. */
+/** As 57 páginas indexáveis (home e projetos nos três idiomas), cada uma com suas alternativas e a data do último commit do seu texto. */
 export const GET: APIRoute = () => {
   const pages = LOCALES.flatMap((l) => [
     { path: homePath(l), lastmod: homeLastmod(l) },

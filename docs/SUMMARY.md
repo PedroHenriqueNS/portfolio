@@ -1,6 +1,6 @@
 # Resumo
 
-Portfólio pessoal de Pedro Henrique em `https://pedrohenriquens.com.br`, para recrutadores, tech leads e clientes. É um site estático em Astro, em português, inglês e espanhol, com motion GSAP guiado pelo scroll em todas as seções e um layout completo sem JavaScript. A home apresenta hero, frase do Sobre, experiência, os 5 projetos em destaque num palco, os outros 12 numa lista, competências e contato; cada um dos 17 projetos tem página própria. O build gera HTML puro, conferido por scripts, e a hospedagem compartilhada o serve em URLs limpas por regras de `.htaccess`.
+Portfólio pessoal de Pedro Henrique em `https://pedrohenriquens.com.br`, para recrutadores, tech leads e clientes. É um site estático em Astro, em português, inglês e espanhol, com motion GSAP guiado pelo scroll em todas as seções e um layout completo sem JavaScript. A home apresenta hero, frase do Sobre, experiência, os 5 projetos em destaque num palco, os outros 13 numa lista, competências e contato; cada um dos 18 projetos tem página própria. O build gera HTML puro, conferido por scripts, e a hospedagem compartilhada o serve em URLs limpas por regras de `.htaccess`.
 
 > **Status (2026-11-28):** reconstrução publicada em produção a partir da `main` em 2026-11-27. As regras de hospedagem passaram no LiteSpeed de produção em 2026-11-28 (modo remoto do `yarn check:apache`: 92 linhas, 0 falhas).
 

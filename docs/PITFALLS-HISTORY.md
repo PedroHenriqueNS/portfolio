@@ -164,7 +164,7 @@ A história completa por trás de cada regra de [PITFALLS.md](./PITFALLS.md). Le
 
 **Correção:** `yarn preview --port 4391 --ignore-lock` com `reuseExistingServer: false`: a suíte falha em vez de testar um servidor alheio. O `--ignore-lock` mantém o preview do Astro 7 em primeiro plano, para o Playwright não o dar por encerrado. Commit `1c628cf`.
 
-## Os literais 17 57 e 54
+## Os literais de projetos e páginas
 
 **Data:** 2026-11-27.
 

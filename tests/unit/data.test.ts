@@ -8,9 +8,9 @@ import { isPublic, nextSlug } from '@/lib/projects'
 
 describe('data', () => {
   it('projects', () => {
-    expect(PROJECTS).toHaveLength(17)
-    expect(PROJECTS.filter((p) => p.featured).map((p) => p.slug)).toEqual(['linkeza', 'je-modesto', 'clau-camargo', 'wsa-marmores', 'pautas-gobuzz'])
-    expect(PROJECTS.filter((p) => p.featured).map((p) => p.color)).toEqual(['#2B2BD9', '#0B6B3A', '#A8500A', '#3B3A38', '#A31750'])
+    expect(PROJECTS).toHaveLength(18)
+    expect(PROJECTS.filter((p) => p.featured).map((p) => p.slug)).toEqual(['linkeza', 'cartao-bento', 'je-modesto', 'clau-camargo', 'wsa-marmores'])
+    expect(PROJECTS.filter((p) => p.featured).map((p) => p.color)).toEqual(['#2B2BD9', '#0059B8', '#0B6B3A', '#A8500A', '#3B3A38'])
     expect(PROJECTS.filter((p) => !p.date).map((p) => p.slug)).toEqual(['auto-crop-pdf', 'cloud-barueri', 'snowhunter', 'youtube-music-clone', 'sodieasy', 'twonote'])
     expect(Object.fromEntries(PROJECTS.map((p) => [p.slug, p.kind]))).toMatchObject({
       linkeza: 'saas', 'wsa-marmores': 'institutional', 'gobuzz-ads-manager': 'internal', 'seeding-controle': 'desktop',
@@ -48,7 +48,7 @@ describe('data', () => {
     expect(stack).toHaveLength(new Set(old.flat()).size)
   })
   it('helpers', () => {
-    expect(nextSlug('linkeza')).toBe('je-modesto')
+    expect(nextSlug('linkeza')).toBe('cartao-bento')
     expect(nextSlug('twonote')).toBe('linkeza')
     expect(isPublic('Private')).toBe(false)
     expect(isPublic(undefined)).toBe(false)

@@ -6,8 +6,8 @@ import { KEY } from './indexnow.mjs'
 const SITE = 'https://pedrohenriquens.com.br'
 const LANG = { 'pt-br': 'pt-BR', en: 'en-US', es: 'es' }
 const HREFLANG = ['pt-BR', 'en', 'es', 'x-default']
-const PAGES = 57
-const SITEMAP_URLS = 54
+const PAGES = 60
+const SITEMAP_URLS = 57
 
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]))

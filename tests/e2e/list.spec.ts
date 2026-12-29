@@ -1,11 +1,11 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const SLUGS = [
-  'gobuzz-ads-manager', 'seeding-controle', 'sandro-mastellari', 'eduardo-boigues', 'flavia-morando-sbc', 'yt-dlp-gui',
+  'pautas-gobuzz', 'gobuzz-ads-manager', 'seeding-controle', 'sandro-mastellari', 'eduardo-boigues', 'flavia-morando-sbc', 'yt-dlp-gui',
   'auto-crop-pdf', 'cloud-barueri', 'snowhunter', 'youtube-music-clone', 'sodieasy', 'twonote',
 ]
 /** Os seis sem data: o rótulo é só o tipo, sem ano inventado. */
-const UNDATED = new Set(SLUGS.slice(6))
+const UNDATED = new Set(SLUGS.slice(7))
 
 const list = (page: Page) => page.locator('[data-section="projects"]')
 const rows = (page: Page) => list(page).locator('a[data-project]')
@@ -22,9 +22,9 @@ async function bring(page: Page, row: Locator, at = 0.5) {
   await page.waitForTimeout(150)
 }
 
-test('doze linhas, cada uma um link com nome, rótulo e miniatura', async ({ page }) => {
+test('treze linhas, cada uma um link com nome, rótulo e miniatura', async ({ page }) => {
   await page.goto('/')
-  await expect(rows(page)).toHaveCount(12)
+  await expect(rows(page)).toHaveCount(13)
   for (const [i, slug] of SLUGS.entries()) {
     const row = rows(page).nth(i)
     await expect(row).toHaveAttribute('data-project', slug)
@@ -72,7 +72,7 @@ test('no desktop, a miniatura vai até o cursor, cresce e volta ao sair', async 
 test('no desktop, com o cursor na borda direita e embaixo, a miniatura não sai da janela', async ({ page }) => {
   test.skip(isMobile(page), 'só no desktop')
   await page.goto('/')
-  const row = rows(page).nth(6) // primeira da coluna da direita
+  const row = rows(page).nth(7) // primeira da coluna da direita
   const thumb = row.locator('.plist-thumb')
   await bring(page, row, 0.95)
   const r = await rect(row)

@@ -4,7 +4,7 @@
 
 Aberto a vagas CLT ou PJ e a projetos freelance.
 
-Atualizado em 2026-12-10. Fonte: https://pedrohenriquens.com.br/
+Atualizado em 2026-12-28. Fonte: https://pedrohenriquens.com.br/
 
 ## Outros idiomas
 
@@ -48,13 +48,14 @@ Claude Code com subagentes, em Spec-Driven Development.
 ## Projetos em destaque
 
 - [Linkeza](https://pedrohenriquens.com.br/projetos/linkeza): Encurtador de links brasileiro com QR Code dinâmico e WhatsApp com rodízio de atendentes. Meu SaaS, feito com Astro, NestJS e Redis. Stack: TypeScript, Astro, NestJS, TypeORM, Redis, Clerk, Cloudflare. (site: https://linkeza.com)
+- [Cartão Bento](https://pedrohenriquens.com.br/projetos/cartao-bento): Landing page do Cartão Bento, cartão de benefícios de saúde: planos, parceiros e contato pelo WhatsApp. React, Vite, Tailwind CSS e Node.js. Stack: React.js, TypeScript, Vite, Tailwind CSS, Node.js, Docker. (site: https://cartaobento.com.br/)
 - [Jé Modesto 22555](https://pedrohenriquens.com.br/projetos/je-modesto): Site de campanha de Jé Modesto (2026): gerador de selo com a foto processada só no navegador via Canvas API, com suporte a HEIC. React 19 e Vitest. Stack: React.js, TypeScript, Vite, Tailwind CSS, TanStack Router, Vitest.
 - [Clau Camargo 55655](https://pedrohenriquens.com.br/projetos/clau-camargo): Plataforma de campanha de Clau Camargo (2026): moldura de foto no navegador, molduras de apoiadores, vídeos por cidade para QR Codes e colinha em canvas. Stack: React.js, TypeScript, Vite, Tailwind CSS, TanStack Router, Vitest.
 - [WSA Mármores e Granitos](https://pedrohenriquens.com.br/projetos/wsa-marmores): Site institucional da WSA Mármores e Granitos: galeria de obras, catálogo de pedras e contato com mapa. React, Vite, Tailwind CSS e animações em GSAP. Stack: React.js, TypeScript, Vite, Tailwind CSS, GSAP, ShadCN/ui.
-- [Pautas Gobuzz](https://pedrohenriquens.com.br/projetos/pautas-gobuzz): Gerenciador de pautas para redes sociais, com registro e estatísticas automáticos via Appwrite Functions. React, Vite, ShadCN e React Query. Stack: React.js, Vite, Appwrite, Tailwind CSS, ShadCN/ui, React Query.
 
 ## Outros projetos
 
+- [Pautas Gobuzz](https://pedrohenriquens.com.br/projetos/pautas-gobuzz): Gerenciador de pautas para redes sociais, com registro e estatísticas automáticos via Appwrite Functions. React, Vite, ShadCN e React Query. Stack: React.js, Vite, Appwrite, Tailwind CSS, ShadCN/ui, React Query.
 - [Gobuzz Ads Manager](https://pedrohenriquens.com.br/projetos/gobuzz-ads-manager): Gerenciador de anúncios da Meta em Next.js: publicação, agendamento automático e insights, com toda a lógica no servidor e dados no Appwrite. Stack: React.js, Next.js, Appwrite, Tailwind CSS, ShadCN/ui.
 - [Seeding Controle](https://pedrohenriquens.com.br/projetos/seeding-controle): App desktop em Electron para seeders registrarem comentários em redes sociais, com UI otimista, React Query e sincronização em nuvem via Supabase. Stack: Electron, Vite, Supabase, Tailwind CSS, ShadCN/ui, React Query.
 - [Sandro Mastellari](https://pedrohenriquens.com.br/projetos/sandro-mastellari): Página de Sandro Mastellari, candidato a vereador em Santos (SP) em 2024. React.js, Vite e Tailwind CSS. Stack: React.js, Vite, Tailwind CSS, ShadCN/ui. (site: https://sandromastellari.com.br/)

@@ -6,7 +6,7 @@ const CASES = [
     title: 'Linkeza',
     date: 'outubro de 2026',
     stack: ['TypeScript', 'Astro', 'NestJS', 'TypeORM', 'Redis', 'Clerk', 'Cloudflare'],
-    next: '/projetos/je-modesto',
+    next: '/projetos/cartao-bento',
     site: true,
     // O código do Linkeza é privado: a organização no GitHub não tem nenhum repositório público.
     code: false,
@@ -16,9 +16,18 @@ const CASES = [
     title: 'Linkeza',
     date: 'October 2026',
     stack: ['TypeScript', 'Astro', 'NestJS', 'TypeORM', 'Redis', 'Clerk', 'Cloudflare'],
-    next: '/en/projects/je-modesto',
+    next: '/en/projects/cartao-bento',
     site: true,
     // O código do Linkeza é privado: a organização no GitHub não tem nenhum repositório público.
+    code: false,
+  },
+  {
+    path: '/projetos/cartao-bento',
+    title: 'Cartão Bento',
+    date: 'dezembro de 2026',
+    stack: ['React.js', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Docker'],
+    next: '/projetos/je-modesto',
+    site: true,
     code: false,
   },
   {

@@ -27,7 +27,7 @@ for (const path of ['/', '/en']) {
     for (const chip of await page.locator('[data-section="about"] .about-edu .tip-chip').all()) await expect(icon(chip).first()).toBeAttached()
     expect(await page.locator('[data-section="about"] .about-edu .tip-chip svg[data-icon]:not([data-icon="plus"])').count()).toBe(3)
 
-    for (const [sel, n] of [['[data-section="stage"] .stage-kind', 5], ['[data-section="projects"] .plist-label', 12]] as const) {
+    for (const [sel, n] of [['[data-section="stage"] .stage-kind', 5], ['[data-section="projects"] .plist-label', 13]] as const) {
       const labels = await page.locator(sel).all()
       expect(labels).toHaveLength(n)
       const byKind = new Map<string, Set<string>>()

@@ -74,9 +74,9 @@ Os tokens `--muted` e `--accent` foram escolhidos contra o fundo de fato atrás 
 
 O `playwright.config.ts` sobe `yarn preview --port 4391 --ignore-lock` sem reaproveitar servidor. Nunca volte para a 4321, que é do `astro dev`: o e2e testaria um servidor alheio. O `--ignore-lock` mantém o preview em primeiro plano. [História](./PITFALLS-HISTORY.md#preview-do-playwright-em-porta-própria)
 
-### Os literais 17 57 e 54
+### Os literais de projetos e páginas
 
-Um projeto novo muda três números: `17` em `scripts/check-apache.sh` (+1 por projeto), `57` (páginas, +3) e `54` (URLs do sitemap, +3) em `scripts/check-dist.mjs`. Sem isso o build ou o check falham. [História](./PITFALLS-HISTORY.md#os-literais-17-57-e-54)
+Um projeto novo muda três números: `18` em `scripts/check-apache.sh` (+1 por projeto), `60` (páginas, +3) e `57` (URLs do sitemap, +3) em `scripts/check-dist.mjs`. Sem isso o build ou o check falham. [História](./PITFALLS-HISTORY.md#os-literais-de-projetos-e-páginas)
 
 ### O build baixa o módulo de mensagens
 

@@ -29,14 +29,14 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## Palco dos projetos em destaque
 
 - **Purpose:** dar aos 5 projetos principais um momento forte, com imagem real.
-- **Behavior:** no desktop, o palco fica preso; cada projeto entra com o nome gigante pela lateral, um cartão inclinado com a prévia e a própria cor de fundo; contador, botão "Ver projeto" e "Todos (17)". O cartão inclina para o cursor. No celular, 5 painéis de tela cheia empilhados por `position: sticky`, com segmentos de progresso. O cabeçalho some enquanto o palco cobre o topo.
+- **Behavior:** no desktop, o palco fica preso; cada projeto entra com o nome gigante pela lateral, um cartão inclinado com a prévia e a própria cor de fundo; contador, botão "Ver projeto" e "Todos (18)". O cartão inclina para o cursor. No celular, 5 painéis de tela cheia empilhados por `position: sticky`, com segmentos de progresso. O cabeçalho some enquanto o palco cobre o topo.
 - **Implementation:** `src/components/sections/Stage.astro`, cena `src/motion/stage.ts`; destaques e cores em `src/data/projects.ts` (`featured`, `color`).
 - **PRD:** none
 - **Status:** shipped (2026-11-27)
 
 ## Lista dos outros projetos
 
-- **Purpose:** listar os 12 projetos restantes sem o peso do palco.
+- **Purpose:** listar os 13 projetos restantes sem o peso do palco.
 - **Behavior:** no desktop, duas colunas de linhas-link com nome, tipo e ano; no hover a miniatura vai até o cursor e o segue. No celular, uma coluna em que a linha mais próxima do centro fica em foco.
 - **Implementation:** `src/components/sections/ProjectList.astro`, cena `src/motion/list.ts`.
 - **PRD:** none
@@ -60,7 +60,7 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 
 ## Página do projeto
 
-- **Purpose:** dar a cada um dos 17 projetos uma página com o texto longo, a stack e os links.
+- **Purpose:** dar a cada um dos 18 projetos uma página com o texto longo, a stack e os links.
 - **Behavior:** capa, nome gigante, data, resumo, descrição, stack com ícone e nome, links de site e código (cadeado com tooltip "Repositório privado." quando não há repositório público) e "Próximo projeto", que leva ao seguinte. A capa nasce do cartão do palco ou da miniatura da lista por transição nomeada. No celular, barra de ações fixa no pé.
 - **Implementation:** `src/components/ProjectPage.astro`, rotas `src/pages/projetos/[slug].astro`, `src/pages/en/projects/[slug].astro`, `src/pages/es/proyectos/[slug].astro`, cena `src/motion/page.ts`, texto em `src/content/projects/<locale>/<slug>.md`.
 - **PRD:** none
@@ -93,7 +93,7 @@ O que o site faz, um bloco por funcionalidade. Nenhuma tem PRD próprio; o produ
 ## SEO e rotas geradas
 
 - **Purpose:** não regredir a busca em relação ao site anterior.
-- **Behavior:** cada página indexável tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 54 páginas indexáveis, com as mesmas alternativas e `x-default`, e com `lastmod` igual à data do último commit que mudou o texto visível da página (nunca a do build, nem a de uma mudança só no `seoTitle` ou nas mensagens `seo_*`; o `dateModified` do JSON-LD é a mesma data); `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex` e nenhum canonical nem `hreflang`: os endereços delas respondem 404. O GitHub tem um endereço só, `https://github.com/PedroHenriqueNS`, no link e no `sameAs` do JSON-LD. O título de cada projeto diz o que ele é (`seoTitle` no `.md`, até 60 caracteres). O rodapé da home tem um link discreto para o `/llms.txt` ("Resumo do site para IAs"). Na 404, o seletor de idioma leva à home de cada idioma. A cada deploy real, o IndexNow (`api.indexnow.org`, que repassa ao Bing e aos outros participantes) recebe as URLs novas, de `lastmod` mudado ou removidas em relação ao sitemap que estava no ar; a chave fica em `/<chave>.txt`.
+- **Behavior:** cada página indexável tem um canonical, `hreflang` recíproco nos três idiomas e `x-default`, Open Graph e JSON-LD. `/sitemap.xml` lista as 57 páginas indexáveis, com as mesmas alternativas e `x-default`, e com `lastmod` igual à data do último commit que mudou o texto visível da página (nunca a do build, nem a de uma mudança só no `seoTitle` ou nas mensagens `seo_*`; o `dateModified` do JSON-LD é a mesma data); `/llms.txt` é o resumo do site em Markdown, formato llmstxt.org, em português com ponteiros para EN e ES. As 404 levam `noindex` e nenhum canonical nem `hreflang`: os endereços delas respondem 404. O GitHub tem um endereço só, `https://github.com/PedroHenriqueNS`, no link e no `sameAs` do JSON-LD. O título de cada projeto diz o que ele é (`seoTitle` no `.md`, até 60 caracteres). O rodapé da home tem um link discreto para o `/llms.txt` ("Resumo do site para IAs"). Na 404, o seletor de idioma leva à home de cada idioma. A cada deploy real, o IndexNow (`api.indexnow.org`, que repassa ao Bing e aos outros participantes) recebe as URLs novas, de `lastmod` mudado ou removidas em relação ao sitemap que estava no ar; a chave fica em `/<chave>.txt`.
 - **Implementation:** `src/lib/seo.ts`, `src/layouts/Base.astro`, `src/pages/sitemap.xml.ts`, `src/pages/llms.txt.ts`, `src/lib/lastmod.ts`, `scripts/indexnow.mjs`, conferido por `scripts/check-dist.mjs`.
 - **PRD:** none
 - **Status:** shipped (2026-11-27)

@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro'
 import type { TechId } from './tech'
 import LinkezaImage from '@/assets/images/linkeza_preview.webp'
+import CartaoBentoImage from '@/assets/images/cartao_bento_preview.webp'
 import JeModestoImage from '@/assets/images/je_modesto_preview.webp'
 import ClauCamargoImage from '@/assets/images/clau_camargo_preview.webp'
 import WsaMarmoresImage from '@/assets/images/wsa_marmores_preview.webp'
@@ -41,10 +42,11 @@ export interface ProjectFacts {
 /** Ordem de old/src/constants/projects.tsx: Linkeza e depois do mais recente ao mais antigo. */
 export const PROJECTS: ProjectFacts[] = [
   { slug: 'linkeza', title: 'Linkeza', kind: 'saas', date: '2026-10', stack: ['typescript', 'astro', 'nestjs', 'typeorm', 'redis', 'clerk', 'cloudflare'], projectUrl: 'https://linkeza.com', image: LinkezaImage, ogImage: 'https://linkeza.com/compartilhamento-landing-1200x630.jpg', featured: true, color: '#2B2BD9' },
+  { slug: 'cartao-bento', title: 'Cartão Bento', kind: 'institutional', date: '2026-12', stack: ['react', 'typescript', 'vitejs', 'tailwind', 'nodejs', 'docker'], projectUrl: 'https://cartaobento.com.br/', image: CartaoBentoImage, ogImage: '/og/cartao-bento.jpg', featured: true, color: '#0059B8' },
   { slug: 'je-modesto', title: 'Jé Modesto 22555', short: 'Jé Modesto', kind: 'campaign', date: '2026-08', stack: ['react', 'typescript', 'vitejs', 'tailwind', 'tanstack', 'vitest'], image: JeModestoImage, ogImage: '/og/je-modesto.jpg', featured: true, color: '#0B6B3A' },
   { slug: 'clau-camargo', title: 'Clau Camargo 55655', short: 'Clau Camargo', kind: 'campaign', date: '2026-06', stack: ['react', 'typescript', 'vitejs', 'tailwind', 'tanstack', 'vitest'], image: ClauCamargoImage, ogImage: '/og/clau-camargo.jpg', featured: true, color: '#A8500A' },
   { slug: 'wsa-marmores', title: 'WSA Mármores e Granitos', short: 'WSA Mármores', kind: 'institutional', date: '2026-01', stack: ['react', 'typescript', 'vitejs', 'tailwind', 'gsap', 'shadcn'], image: WsaMarmoresImage, ogImage: '/og/wsa-marmores.jpg', featured: true, color: '#3B3A38' },
-  { slug: 'pautas-gobuzz', title: 'Pautas Gobuzz', kind: 'internal', date: '2024-12', stack: ['react', 'vitejs', 'appwrite', 'tailwind', 'shadcn', 'react-query'], image: PautasGobuzzImage, ogImage: '/og/pautas-gobuzz.jpg', featured: true, color: '#A31750' },
+  { slug: 'pautas-gobuzz', title: 'Pautas Gobuzz', kind: 'internal', date: '2024-12', stack: ['react', 'vitejs', 'appwrite', 'tailwind', 'shadcn', 'react-query'], image: PautasGobuzzImage, ogImage: '/og/pautas-gobuzz.jpg', featured: false },
   { slug: 'gobuzz-ads-manager', title: 'Gobuzz Ads Manager', kind: 'internal', date: '2024-09', stack: ['react', 'nextjs', 'appwrite', 'tailwind', 'shadcn'], image: GobuzzAdsManagerImage, ogImage: '/og/gobuzz-ads-manager.jpg', featured: false },
   { slug: 'seeding-controle', title: 'Seeding Controle', kind: 'desktop', date: '2024-08', stack: ['electron', 'vitejs', 'supabase', 'tailwind', 'shadcn', 'react-query'], image: SeedingControleImage, ogImage: '/og/seeding-controle.jpg', featured: false },
   { slug: 'sandro-mastellari', title: 'Sandro Mastellari', kind: 'campaign', date: '2024-09', stack: ['react', 'vitejs', 'tailwind', 'shadcn'], projectUrl: 'https://sandromastellari.com.br/', image: SandroMastellariImage, ogImage: '/og/sandro-mastellari.jpg', featured: false },

@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const SLUGS = ['linkeza', 'je-modesto', 'clau-camargo', 'wsa-marmores', 'pautas-gobuzz']
-const TITLES = ['Linkeza', 'Jé Modesto 22555', 'Clau Camargo 55655', 'WSA Mármores e Granitos', 'Pautas Gobuzz']
-const COLORS = ['rgb(43, 43, 217)', 'rgb(11, 107, 58)', 'rgb(168, 80, 10)', 'rgb(59, 58, 56)', 'rgb(163, 23, 80)']
+const SLUGS = ['linkeza', 'cartao-bento', 'je-modesto', 'clau-camargo', 'wsa-marmores']
+const TITLES = ['Linkeza', 'Cartão Bento', 'Jé Modesto 22555', 'Clau Camargo 55655', 'WSA Mármores e Granitos']
+const COLORS = ['rgb(43, 43, 217)', 'rgb(0, 89, 184)', 'rgb(11, 107, 58)', 'rgb(168, 80, 10)', 'rgb(59, 58, 56)']
 
 const stage = (page: Page) => page.locator('[data-section="stage"]')
 const items = (page: Page) => stage(page).locator('.stage-item')
@@ -50,9 +50,9 @@ test('cinco destaques na ordem; o cartão e "Ver projeto" levam ao projeto', asy
   }
 })
 
-test('"Todos (17)" leva o scroll e o foco à lista', async ({ page }) => {
+test('"Todos (18)" leva o scroll e o foco à lista', async ({ page }) => {
   await page.goto('/')
-  await stage(page).getByRole('link', { name: 'Todos (17)' }).click()
+  await stage(page).getByRole('link', { name: 'Todos (18)' }).click()
   await expect.poll(() => page.evaluate(() => document.activeElement?.closest('[data-section]')?.getAttribute('data-section'))).toBe('projects')
   const top = await page.locator('[data-section="projects"]').evaluate((el) => el.getBoundingClientRect().top)
   expect(top).toBeGreaterThanOrEqual(-1)

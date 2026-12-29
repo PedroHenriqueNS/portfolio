@@ -81,7 +81,7 @@ test.describe('com movimento reduzido', () => {
     await expect(page).toHaveURL(/\/projetos\/linkeza$/)
     await expect(page.locator('h1')).toHaveText('Linkeza')
     await page.locator('a.pp-next').click()
-    await expect(page).toHaveURL(/\/projetos\/je-modesto$/)
+    await expect(page).toHaveURL(/\/projetos\/cartao-bento$/)
     await page.goBack()
     await page.goBack()
     await expect(page).toHaveURL(/\/$/)

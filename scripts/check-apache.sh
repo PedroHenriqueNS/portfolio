@@ -18,7 +18,7 @@ BASE="${BASE%/}"
 [ -f dist/index.html ] || { echo "dist/index.html não existe: rode 'yarn build' antes." >&2; exit 2; }
 cmp -s public/.htaccess dist/.htaccess || { echo "dist/.htaccess difere de public/.htaccess (ou falta): rode 'yarn build'." >&2; exit 2; }
 SLUGS=$(ls dist/projetos/*.html | wc -l | tr -d ' ')
-[ "$SLUGS" -eq 17 ] || { echo "esperava 17 projetos em dist/projetos, achei $SLUGS" >&2; exit 2; }
+[ "$SLUGS" -eq 18 ] || { echo "esperava 18 projetos em dist/projetos, achei $SLUGS" >&2; exit 2; }
 
 TMP=$(mktemp -d)
 cleanup() {  [ -n "$REMOTE" ] || docker rm -f "$NAME" >/dev/null 2>&1; rm -rf "$TMP"; }

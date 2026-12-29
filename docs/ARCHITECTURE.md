@@ -1,6 +1,6 @@
 # Arquitetura
 
-> **Status (2026-11-28):** construído e publicado: site estático em Astro com as 57 páginas nos três idiomas, motion GSAP das sete seções da home e da página de projeto, regras de hospedagem em `public/.htaccess`, checagens de build, testes de unidade e ponta a ponta, CI de pull request; desenhado, não construído: nada pendente no código. As regras de hospedagem passaram no LiteSpeed de produção em 2026-11-28 ([ROADMAP.md](./ROADMAP.md)).
+> **Status (2026-12-28):** construído e publicado: site estático em Astro com as 60 páginas nos três idiomas, motion GSAP das sete seções da home e da página de projeto, regras de hospedagem em `public/.htaccess`, checagens de build, testes de unidade e ponta a ponta, CI de pull request; desenhado, não construído: nada pendente no código. As regras de hospedagem passaram no LiteSpeed de produção em 2026-11-28 ([ROADMAP.md](./ROADMAP.md)).
 
 ## Visão geral
 
@@ -47,7 +47,7 @@ portfolio/
 | Rotas por idioma | uma página `.astro` fina por rota, que chama `HomePage`, `ProjectPage` ou `NotFound` com o `locale` | `src/pages/` |
 | Layout base | `lang`, canonical, `hreflang` recíproco e `x-default` (nenhum dos três na 404), Open Graph, JSON-LD, tema antes da primeira pintura, `ClientRouter`, import do motion | `src/layouts/Base.astro` |
 | Caminhos | `homePath`, `projectPath`, `notFoundPath`, `pagePath`, `alternates` (mesma página nos três idiomas; da 404, as homes) | `src/i18n/routes.ts` |
-| Fatos | 17 projetos, 4 experiências, 31 competências, mapa de tecnologias e de ícones | `src/data/` |
+| Fatos | 18 projetos, 4 experiências, 31 competências, mapa de tecnologias e de ícones | `src/data/` |
 | Texto por idioma | mensagens de interface (110 chaves por idioma) e um `.md` por projeto e idioma (cabeçalho com `summary` e `seoTitle`, a descrição no corpo) | `messages/`, `src/content/projects/` |
 | Projetos | junta fatos e texto; falha o build se faltar o arquivo ou a descrição num idioma | `src/lib/projects.ts`, `src/content.config.ts` |
 | SEO | títulos (o de projeto é o `seoTitle` do `.md`), descrições, JSON-LD (`Person`, `WebSite` com o nome fixo "Pedro Henrique", `ProfilePage` e `CreativeWork` com `dateModified` do git, `ItemList`, `BreadcrumbList` Início › Projeto; EN e ES com `translationOfWork` da página em português; `worksFor` com o mesmo `@id` de organização do site do Linkeza) | `src/lib/seo.ts` |
